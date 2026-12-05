@@ -32,7 +32,7 @@ ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
       character rep*10
       character field*7
       character symm*19
-      character ifile*32,ofile*32
+      character ifile*255,ofile*255
       parameter (nnzmax=100000)
       integer ival(nnzmax)
       double precision rval(nnzmax)

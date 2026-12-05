@@ -198,7 +198,7 @@ c
         elseif ( field .eq. 'complex' ) then
           do 40 i=1,nnz
             read (iunit,fmt=*,end=4000) indx(i),jndx(i),rpart,ipart
-            cval(i) = cmplx(rpart,ipart)
+            cval(i) = cmplx(real(rpart),real(ipart))
  40       continue
         elseif ( field .eq. 'pattern' ) then
           do 50 i=1,nnz
@@ -250,7 +250,7 @@ c
         elseif ( field .eq. 'complex' ) then
           do 70 i=1,nnzreq
             read (iunit,fmt=*,end=4000) rpart,ipart
-            cval(i) = cmplx(rpart,ipart)
+            cval(i) = cmplx(real(rpart),real(ipart))
  70      continue
         else
            print *,'''pattern'' data not consistant with type ''array'''
@@ -385,7 +385,7 @@ ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
 c
 c Declarations:
 c
-      integer i, rows, cols, nnz, iunit
+      integer rows, cols, nnz, iunit
       integer count
       character mmhead*14
       character mmtype*6
@@ -814,6 +814,7 @@ cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
       character tmp2*2
 
       count = 0
+      if (slen .lt. 0 .or. start .lt. 0) return
       next = 1
  10   call getwd(tmp2,string,1024,next,next,wordlength)
       if ( wordlength .gt. 0 ) then

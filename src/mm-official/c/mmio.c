@@ -266,6 +266,8 @@ int mm_read_mtx_crd_data(FILE *f, int M, int N, int nz, int I[], int J[],
         double val[], MM_typecode matcode)
 {
     int i;
+    (void)M;
+    (void)N;
     if (mm_is_complex(matcode))
     {
         for (i=0; i<nz; i++)
@@ -457,13 +459,12 @@ char  *mm_typecode_to_str(MM_typecode matcode)
     char buffer[MM_MAX_LINE_LENGTH];
     char *types[4];
 	char *mm_strdup(const char *);
-    int error =0;
 
     /* check for MTX type */
     if (mm_is_matrix(matcode)) 
         types[0] = MM_MTX_STR;
     else
-        error=1;
+        types[0] = NULL;
 
     /* check for CRD or ARR matrix */
     if (mm_is_sparse(matcode))
