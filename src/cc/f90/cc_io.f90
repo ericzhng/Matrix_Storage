@@ -1,3 +1,9 @@
+module cc_io
+
+  implicit none
+
+contains
+
 subroutine cc_data_read ( prefix, ncc, n, icc, ccc, acc )
 
 !*****************************************************************************80
@@ -226,6 +232,10 @@ subroutine cc_print ( m, n, ncc, icc, ccc, acc, title )
   integer ( kind = 4 ) k
   integer ( kind = 4 ) m
   character ( len = * ) title
+
+  if ( m < 0 ) then
+    return
+  end if
 
   write ( *, '(a)' ) ' '
   write ( *, '(a)' ) trim ( title )
@@ -1328,7 +1338,6 @@ subroutine s_to_r8 ( s, dval, ierror, length )
   implicit none
 
   character c
-  logical ( kind = 4 ) ch_eqi
   real ( kind = 8 ) dval
   integer ( kind = 4 ) ierror
   integer ( kind = 4 ) ihave
@@ -1596,3 +1605,5 @@ subroutine timestamp ( )
 
   return
 end
+
+end module cc_io

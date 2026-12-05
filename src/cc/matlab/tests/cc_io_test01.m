@@ -49,7 +49,8 @@ function cc_io_test01 ( )
 %
 %    John Burkardt
 %
-  addpath ( 'src' );
+  test_dir = fileparts ( mfilename ( 'fullpath' ) );
+  addpath ( fullfile ( test_dir, '..', 'src' ) );
 
   m = 5;
   n = 5;
@@ -69,7 +70,7 @@ function cc_io_test01 ( )
     2, 3, 4, 5, ...
     3, ...
     2, 5 ];
-  prefix = 'simple';
+  prefix = fullfile ( tempdir ( ), 'test_simple_matlab' );
 
   fprintf ( 1, '\n' );
   fprintf ( 1, 'CC_IO_TEST01\n' );

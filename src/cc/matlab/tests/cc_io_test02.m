@@ -16,9 +16,10 @@ function cc_io_test02 ( )
 %
 %    John Burkardt
 %
-  addpath ( 'src' );
+  test_dir = fileparts ( mfilename ( 'fullpath' ) );
+  addpath ( fullfile ( test_dir, '..', 'src' ) );
 
-  prefix = 'simple';
+  prefix = fullfile ( test_dir, '..', '..', 'data', 'simple' );
 
   fprintf ( 1, '\n' );
   fprintf ( 1, 'CC_IO_TEST02\n' );

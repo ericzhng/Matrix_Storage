@@ -8,7 +8,7 @@
 
 /******************************************************************************/
 
-void cc_data_read ( char *prefix, int ncc, int n, int icc[], int ccc[], 
+void cc_data_read ( const char *prefix, int ncc, int n, int icc[], int ccc[], 
   double acc[] )
 
 /******************************************************************************/
@@ -51,27 +51,24 @@ void cc_data_read ( char *prefix, int ncc, int n, int icc[], int ccc[],
     Output, double ACC[NCC], the CC values.
 */
 {
-  char filename_acc[255];
-  char filename_ccc[255];
-  char filename_icc[255];
+  char filename_acc[512];
+  char filename_ccc[512];
+  char filename_icc[512];
 
-  strcpy ( filename_icc, prefix );
-  strcat ( filename_icc, "_icc.txt" );
+  snprintf ( filename_icc, sizeof ( filename_icc ), "%s_icc.txt", prefix );
   i4vec_data_read ( filename_icc, ncc, icc );
 
-  strcpy ( filename_ccc, prefix );
-  strcat ( filename_ccc, "_ccc.txt" );
+  snprintf ( filename_ccc, sizeof ( filename_ccc ), "%s_ccc.txt", prefix );
   i4vec_data_read ( filename_ccc, n + 1, ccc );
 
-  strcpy ( filename_acc, prefix );
-  strcat ( filename_acc, "_acc.txt" );
+  snprintf ( filename_acc, sizeof ( filename_acc ), "%s_acc.txt", prefix );
   r8vec_data_read ( filename_acc, ncc, acc );
 
   return;
 }
 /******************************************************************************/
 
-void cc_header_read ( char *prefix, int *ncc, int *n )
+void cc_header_read ( const char *prefix, int *ncc, int *n )
 
 /******************************************************************************/
 /*
@@ -107,23 +104,21 @@ void cc_header_read ( char *prefix, int *ncc, int *n )
     Output, int *N, the number of columns in the matrix.
 */
 {
-  char filename_ccc[255];
-  char filename_icc[255];
+  char filename_ccc[512];
+  char filename_icc[512];
 
-  strcpy ( filename_icc, prefix );
-  strcat ( filename_icc, "_icc.txt" );
+  snprintf ( filename_icc, sizeof ( filename_icc ), "%s_icc.txt", prefix );
   *ncc = file_row_count ( filename_icc );
 
-  strcpy ( filename_ccc, prefix );
-  strcat ( filename_ccc, "_ccc.txt" );
+  snprintf ( filename_ccc, sizeof ( filename_ccc ), "%s_ccc.txt", prefix );
   *n = file_row_count ( filename_ccc ) - 1;
 
   return;
 }
 /******************************************************************************/
 
-double *cc_mv ( int m, int n, int ncc, int icc[], int ccc[], double acc[], 
-  double x[] )
+double *cc_mv ( int m, int n, int ncc, const int icc[], const int ccc[], const double acc[], 
+  const double x[] )
 
 /******************************************************************************/
 /*
@@ -173,6 +168,8 @@ double *cc_mv ( int m, int n, int ncc, int icc[], int ccc[], double acc[],
   int j;
   int k;
 
+  ( void ) ncc;
+
   b = ( double * ) malloc ( m * sizeof ( double ) );
 
   for ( i = 0; i < m; i++ )
@@ -193,8 +190,8 @@ double *cc_mv ( int m, int n, int ncc, int icc[], int ccc[], double acc[],
 }
 /******************************************************************************/
 
-void cc_print ( int m, int n, int ncc, int icc[], int ccc[], double acc[], 
-  char *title )
+void cc_print ( int m, int n, int ncc, const int icc[], const int ccc[], const double acc[], 
+  const char *title )
 
 /******************************************************************************/
 /*
@@ -235,6 +232,9 @@ void cc_print ( int m, int n, int ncc, int icc[], int ccc[], double acc[],
   int j;
   int k;
 
+  ( void ) m;
+  ( void ) n;
+
   printf ( "\n" );
   printf ( "%s\n", title );
   printf ( "     #     I     J           A\n" );
@@ -273,7 +273,7 @@ void cc_print ( int m, int n, int ncc, int icc[], int ccc[], double acc[],
 /******************************************************************************/
 
 void cc_print_some ( int i_min, int i_max, int j_min, int j_max, int ncc, 
-  int n, int icc[], int ccc[], double acc[], char *title )
+  int n, const int icc[], const int ccc[], const double acc[], const char *title )
 
 /******************************************************************************/
 /*
@@ -316,6 +316,8 @@ void cc_print_some ( int i_min, int i_max, int j_min, int j_max, int ncc,
   int i;
   int j;
   int k;
+
+  ( void ) n;
 
   printf ( "\n" );
   printf ( "%s\n", title );
@@ -362,8 +364,8 @@ void cc_print_some ( int i_min, int i_max, int j_min, int j_max, int ncc,
 }
 /******************************************************************************/
 
-void cc_write ( char *prefix, int ncc, int n, int icc[], int ccc[], 
-  double acc[] )
+void cc_write ( const char *prefix, int ncc, int n, const int icc[], const int ccc[], 
+  const double acc[] )
 
 /******************************************************************************/
 /*
@@ -405,27 +407,24 @@ void cc_write ( char *prefix, int ncc, int n, int icc[], int ccc[],
     Input, double ACC[NCC], the CC values.
 */
 {
-  char filename_acc[255];
-  char filename_ccc[255];
-  char filename_icc[255];
+  char filename_acc[512];
+  char filename_ccc[512];
+  char filename_icc[512];
 
-  strcpy ( filename_icc, prefix );
-  strcat ( filename_icc, "_icc.txt" );
+  snprintf ( filename_icc, sizeof ( filename_icc ), "%s_icc.txt", prefix );
   i4vec_write ( filename_icc, ncc, icc );
 
-  strcpy ( filename_ccc, prefix );
-  strcat ( filename_ccc, "_ccc.txt" );
+  snprintf ( filename_ccc, sizeof ( filename_ccc ), "%s_ccc.txt", prefix );
   i4vec_write ( filename_ccc, n + 1, ccc );
 
-  strcpy ( filename_acc, prefix );
-  strcat ( filename_acc, "_acc.txt" );
+  snprintf ( filename_acc, sizeof ( filename_acc ), "%s_acc.txt", prefix );
   r8vec_write ( filename_acc, ncc, acc );
 
   return;
 }
 /******************************************************************************/
 
-int file_row_count ( char *input_filename )
+int file_row_count ( const char *input_filename )
 
 /******************************************************************************/
 /*
@@ -515,7 +514,7 @@ int file_row_count ( char *input_filename )
 }
 /******************************************************************************/
 
-void i4vec_data_read ( char *input_filename, int n, int a[] )
+void i4vec_data_read ( const char *input_filename, int n, int a[] )
 
 /******************************************************************************/
 /*
@@ -681,7 +680,7 @@ void i4vec_inc ( int n, int a[] )
 }
 /******************************************************************************/
 
-void i4vec_write ( char *output_filename, int n, int table[] )
+void i4vec_write ( const char *output_filename, int n, const int table[] )
 
 /******************************************************************************/
 /*
@@ -744,7 +743,7 @@ void i4vec_write ( char *output_filename, int n, int table[] )
 }
 /******************************************************************************/
 
-void r8vec_data_read ( char *input_filename, int n, double x[] )
+void r8vec_data_read ( const char *input_filename, int n, double x[] )
 
 /******************************************************************************/
 /*
@@ -830,7 +829,7 @@ void r8vec_data_read ( char *input_filename, int n, double x[] )
 }
 /******************************************************************************/
 
-void r8vec_write ( char *output_filename, int n, double x[] )
+void r8vec_write ( const char *output_filename, int n, const double x[] )
 
 /******************************************************************************/
 /*
@@ -893,7 +892,7 @@ void r8vec_write ( char *output_filename, int n, double x[] )
 }
 /******************************************************************************/
 
-int s_len_trim ( char *s )
+int s_len_trim ( const char *s )
 
 /******************************************************************************/
 /*
@@ -922,7 +921,7 @@ int s_len_trim ( char *s )
 */
 {
   int n;
-  char *t;
+  const char *t;
 
   n = strlen ( s );
   t = s + strlen ( s ) - 1;

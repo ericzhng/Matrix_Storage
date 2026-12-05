@@ -12,7 +12,7 @@ using namespace std;
 
 //****************************************************************************80
 
-void cc_data_read ( string prefix, int ncc, int n, int icc[], int ccc[], 
+void cc_data_read ( const string &prefix, int ncc, int n, int icc[], int ccc[], 
   double acc[] )
 
 //****************************************************************************80
@@ -72,7 +72,7 @@ void cc_data_read ( string prefix, int ncc, int n, int icc[], int ccc[],
 }
 //****************************************************************************80
 
-void cc_header_read ( string prefix, int &ncc, int &n )
+void cc_header_read ( const string &prefix, int &ncc, int &n )
 
 //****************************************************************************80
 //
@@ -121,8 +121,8 @@ void cc_header_read ( string prefix, int &ncc, int &n )
 }
 //****************************************************************************80
 
-void cc_print ( int m, int n, int ncc, int icc[], int ccc[], double acc[], 
-  string title )
+void cc_print ( int m, int n, int ncc, const int icc[], const int ccc[], const double acc[], 
+  const string &title )
 
 //****************************************************************************80
 //
@@ -162,6 +162,9 @@ void cc_print ( int m, int n, int ncc, int icc[], int ccc[], double acc[],
   int i;
   int j;
   int k;
+
+  ( void ) m;
+  ( void ) n;
 
   cout << "\n";
   cout << title << "\n";
@@ -207,7 +210,7 @@ void cc_print ( int m, int n, int ncc, int icc[], int ccc[], double acc[],
 //****************************************************************************80
 
 void cc_print_some ( int i_min, int i_max, int j_min, int j_max, int ncc, 
-  int n, int icc[], int ccc[], double acc[], string title )
+  int n, const int icc[], const int ccc[], const double acc[], const string &title )
 
 //****************************************************************************80
 //
@@ -250,6 +253,8 @@ void cc_print_some ( int i_min, int i_max, int j_min, int j_max, int ncc,
   int i;
   int j;
   int k;
+
+  ( void ) n;
 
   cout << "\n";
   cout << title << "\n";
@@ -301,8 +306,8 @@ void cc_print_some ( int i_min, int i_max, int j_min, int j_max, int ncc,
 }
 //****************************************************************************80
 
-void cc_write ( string prefix, int ncc, int n, int icc[], int ccc[], 
-  double acc[] )
+void cc_write ( const string &prefix, int ncc, int n, const int icc[], const int ccc[], 
+  const double acc[] )
 
 //****************************************************************************80
 //
@@ -361,7 +366,7 @@ void cc_write ( string prefix, int ncc, int n, int icc[], int ccc[],
 }
 //****************************************************************************80
 
-int file_row_count ( string input_filename )
+int file_row_count ( const string &input_filename )
 
 //****************************************************************************80
 //
@@ -393,10 +398,8 @@ int file_row_count ( string input_filename )
 //    Output, int FILE_ROW_COUNT, the number of rows found.
 //
 {
-  int bad_num;
   int comment_num;
   ifstream input;
-  int i;
   string line;
   int record_num;
   int row_num;
@@ -404,7 +407,6 @@ int file_row_count ( string input_filename )
   row_num = 0;
   comment_num = 0;
   record_num = 0;
-  bad_num = 0;
 
   input.open ( input_filename.c_str ( ) );
 
@@ -531,7 +533,7 @@ void i4vec_inc ( int n, int a[] )
 }
 //****************************************************************************80
 
-void i4vec_data_read ( string input_filename, int n, int table[] )
+void i4vec_data_read ( const string &input_filename, int n, int table[] )
 
 //****************************************************************************80
 //
@@ -575,9 +577,7 @@ void i4vec_data_read ( string input_filename, int n, int table[] )
 //
 {
   ifstream input;
-  int i;
   int j;
-  int l;
   string line;
 
   input.open ( input_filename.c_str ( ) );
@@ -616,7 +616,7 @@ void i4vec_data_read ( string input_filename, int n, int table[] )
 }
 //****************************************************************************80
 
-void i4vec_write ( string output_filename, int n, int table[] )
+void i4vec_write ( const string &output_filename, int n, const int table[] )
 
 //****************************************************************************80
 //
@@ -679,7 +679,7 @@ void i4vec_write ( string output_filename, int n, int table[] )
 }
 //****************************************************************************80
 
-void r8vec_data_read ( string input_filename, int n, double table[] )
+void r8vec_data_read ( const string &input_filename, int n, double table[] )
 
 //****************************************************************************80
 //
@@ -721,9 +721,7 @@ void r8vec_data_read ( string input_filename, int n, double table[] )
 //
 {
   ifstream input;
-  int i;
   int j;
-  int lchar;
   string line;
 
   input.open ( input_filename.c_str ( ) );
@@ -762,7 +760,7 @@ void r8vec_data_read ( string input_filename, int n, double table[] )
 }
 //****************************************************************************80
 
-void r8vec_write ( string output_filename, int n, double x[] )
+void r8vec_write ( const string &output_filename, int n, const double x[] )
 
 //****************************************************************************80
 //
@@ -825,7 +823,7 @@ void r8vec_write ( string output_filename, int n, double x[] )
 }
 //****************************************************************************80
 
-int s_len_trim ( string s )
+int s_len_trim ( const string &s )
 
 //****************************************************************************80
 //
@@ -903,13 +901,12 @@ void timestamp ( )
 
   static char time_buffer[TIME_SIZE];
   const struct std::tm *tm_ptr;
-  size_t len;
   std::time_t now;
 
   now = std::time ( NULL );
   tm_ptr = std::localtime ( &now );
 
-  len = std::strftime ( time_buffer, TIME_SIZE, "%d %B %Y %I:%M:%S %p", tm_ptr );
+  std::strftime ( time_buffer, TIME_SIZE, "%d %B %Y %I:%M:%S %p", tm_ptr );
 
   std::cout << time_buffer << "\n";
 
