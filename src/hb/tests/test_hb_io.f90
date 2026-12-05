@@ -22,24 +22,38 @@ program main
 !
   implicit none
 
+  character ( len = 255 ) :: data_dir
+  character ( len = 255 ) :: rua_32_file
+  character ( len = 255 ) :: rse_5_file
+  integer :: argc
+
+  argc = command_argument_count ( )
+  if ( argc >= 1 ) then
+    call get_command_argument ( 1, data_dir )
+  else
+    data_dir = 'data'
+  end if
+  rua_32_file = trim ( data_dir ) // '/rua_32.txt'
+  rse_5_file = trim ( data_dir ) // '/rse_5.txt'
+
   call timestamp ( )
   write ( *, '(a)' ) ' '
   write ( *, '(a)' ) 'HB_IO_PRB'
   write ( *, '(a)' ) '  FORTRAN90 version'
   write ( *, '(a)' ) '  Test the HB_IO library.'
 
-  call test01 ( 'rua_32.txt' )
-  call test01 ( 'rse_5.txt' )
+  call test01 ( trim ( rua_32_file ) )
+  call test01 ( trim ( rse_5_file ) )
   call test02 ( )
-  call test03 ( 'rua_32.txt' )
-  call test03 ( 'rse_5.txt' )
+  call test03 ( trim ( rua_32_file ) )
+  call test03 ( trim ( rse_5_file ) )
   call test04 ( )
-  call test05 ( 'rua_32.txt' )
-  call test05 ( 'rse_5.txt' )
+  call test05 ( trim ( rua_32_file ) )
+  call test05 ( trim ( rse_5_file ) )
   call test06 ( )
-  call test07 ( 'rua_32.txt' )
+  call test07 ( trim ( rua_32_file ) )
   call test08 ( )
-  call test09 ( 'rua_32.txt' )
+  call test09 ( trim ( rua_32_file ) )
   call test10 ( )
   call test11 ( )
   call test12 ( )

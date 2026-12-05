@@ -613,7 +613,7 @@ void hb_file_read ( FILE *input, char **title, char **key, int *totcrd,
 /*
   Read the matrix structure.
 */
-  if ( 0 < ptrcrd )
+  if ( 0 < *ptrcrd )
   {
     if ( (*colptr) )
     {
@@ -622,7 +622,7 @@ void hb_file_read ( FILE *input, char **title, char **key, int *totcrd,
     (*colptr) = ( int * ) malloc ( (*(ncol)+1) * sizeof ( int ) );
   }
 
-  if ( 0 < indcrd )
+  if ( 0 < *indcrd )
   {
     if ( (*rowind) )
     {
@@ -652,7 +652,7 @@ void hb_file_read ( FILE *input, char **title, char **key, int *totcrd,
 /*
   Read the matrix values.
 */
-  if ( 0 < valcrd )
+  if ( 0 < *valcrd )
   {
     if ( *values )
     {
@@ -1703,6 +1703,8 @@ double *hb_matvec_a_mem ( int nrow, int ncol, int nnzero, int nrhs,
   int rhs;
   int row;
 
+  ( void ) nnzero;
+
   rhsval = ( double * ) malloc ( nrow * nrhs * sizeof ( double ) );
 /*
   Zero out the result vectors.
@@ -2395,6 +2397,9 @@ void hb_structure_print ( int ncol, char *mxtype, int nnzero, int neltvl,
   int khi;
   int klo;
 
+  ( void ) nnzero;
+  ( void ) neltvl;
+
   if ( mxtype[2] == 'A' )
   {
     printf ( "\n" );
@@ -2528,6 +2533,10 @@ void hb_structure_read ( FILE *input, int ncol, char *mxtype, int nnzero,
   char *error;
   int i;
   int j;
+
+  ( void ) neltvl;
+  ( void ) ptrcrd;
+  ( void ) indcrd;
   int jhi;
   int jlo;
   int khi;
@@ -2748,6 +2757,8 @@ void hb_structure_write ( FILE *output, int ncol, char *mxtype,
   int m;
   int number;
   int r;
+
+  ( void ) neltvl;
   int w;
 
   s_to_format ( ptrfmt, &r, &code, &w, &m );
@@ -2937,6 +2948,9 @@ void hb_values_print ( int ncol, int colptr[], char *mxtype, int nnzero,
   int k;
   int khi;
   int klo;
+
+  ( void ) nnzero;
+  ( void ) neltvl;
 
   if ( mxtype[2] == 'A' )
   {
@@ -3344,6 +3358,8 @@ double *hb_vecmat_a_mem ( int nrow, int ncol, int nnzero, int nrhs,
   double *rhsval;
   int rhs;
   int row;
+
+  ( void ) nnzero;
 
   rhsval = ( double * ) malloc ( ncol * nrhs * sizeof ( double ) );
 /*
@@ -4436,13 +4452,12 @@ void timestamp ( )
 
   static char time_buffer[TIME_SIZE];
   const struct tm *tm;
-  size_t len;
   time_t now;
 
   now = time ( NULL );
   tm = localtime ( &now );
 
-  len = strftime ( time_buffer, TIME_SIZE, "%d %B %Y %I:%M:%S %p", tm );
+  strftime ( time_buffer, TIME_SIZE, "%d %B %Y %I:%M:%S %p", tm );
 
   fprintf ( stdout, "%s\n", time_buffer );
 

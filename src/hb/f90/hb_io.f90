@@ -1962,6 +1962,10 @@ subroutine hb_structure_print ( ncol, mxtype, nnzero, neltvl, colptr, rowind )
   character ( len = 3 ) mxtype
   integer ( kind = 4 ) rowind(*)
 
+  if ( nnzero < 0 .or. neltvl < 0 ) then
+    return
+  end if
+
   if ( mxtype(3:3) == 'A' ) then
 
     write ( *, '(a)' ) ' '
@@ -2105,6 +2109,10 @@ subroutine hb_structure_read ( input_unit, ncol, mxtype, nnzero, neltvl, &
   character ( len = 16 ) ptrfmt
   integer ( kind = 4 ) rowind(*)
 
+  if ( neltvl < 0 ) then
+    return
+  end if
+
   if ( 0 < ptrcrd ) then
 
     read ( input_unit, ptrfmt, iostat = ios ) colptr(1:ncol+1)
@@ -2238,6 +2246,10 @@ subroutine hb_structure_write ( output_unit, ncol, mxtype, nnzero, neltvl, &
   integer ( kind = 4 ) output_unit
   character ( len = 16 ) ptrfmt
   integer ( kind = 4 ) rowind(*)
+
+  if ( neltvl < 0 ) then
+    return
+  end if
 
   write ( output_unit, ptrfmt ) colptr(1:ncol+1)
 
@@ -2389,6 +2401,10 @@ subroutine hb_values_print ( ncol, colptr, mxtype, nnzero, neltvl, values )
   integer ( kind = 4 ) klo
   character ( len = 3 ) mxtype
   real ( kind = 8 ) values(*)
+
+  if ( nnzero < 0 .or. neltvl < 0 ) then
+    return
+  end if
 
   if ( mxtype(3:3) == 'A' ) then
 
@@ -3010,7 +3026,7 @@ subroutine r8mat_print_some ( m, n, a, ilo, jlo, ihi, jhi, title )
 
         j = j2lo - 1 + j2
 
-        if ( a(i,j) == real ( int ( a(i,j) ), kind = 8 ) ) then
+        if ( abs ( a(i,j) - real ( int ( a(i,j) ), kind = 8 ) ) <= tiny ( a(i,j) ) ) then
           write ( ctemp(j2), '(f8.0,6x)' ) a(i,j)
         else
           write ( ctemp(j2), '(g14.6)' ) a(i,j)

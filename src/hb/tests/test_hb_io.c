@@ -1,113 +1,117 @@
-# include <cstdlib>
-# include <iostream>
-# include <fstream>
-# include <iomanip>
-# include <cmath>
-# include <ctime>
+# include <stdlib.h>
+# include <stdio.h>
+# include <math.h>
+# include <time.h>
+# include <string.h>
 
-using namespace std;
+# include "hb_io.h"
 
-# include "hb_io.hpp"
-
-int main ( );
-void test01 ( string input_file );
+int main ( int argc, char *argv[] );
+void test01 ( const char *input_file );
 void test02 ( );
-void test03 ( string input_file );
+void test03 ( const char *input_file );
 void test04 ( );
-void test05 ( string input_file );
+void test05 ( const char *input_file );
 void test06 ( );
-void test07 ( string input_file );
+void test07 ( const char *input_file );
 void test08 ( );
-void test09 ( string input_file );
+void test09 ( const char *input_file );
 void test10 ( );
 void test11 ( );
 void test12 ( );
 
-//****************************************************************************80
+/******************************************************************************/
 
-int main ( )
+int main ( int argc, char *argv[] )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    MAIN is the main program for HB_IO_PRB.
-//
-//  Discussion:
-//
-//    HB_IO_PRB tests the HB_IO library.
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    01 March 2007
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    MAIN is the main program for HB_IO_PRB.
+
+  Discussion:
+
+    HB_IO_PRB tests the HB_IO library.
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
-  timestamp ( );
-  cout << "\n";
-  cout << "HB_IO_PRB\n";
-  cout << "  C++ version\n";
-  cout << "  Test the HB_IO library.\n";
+  const char *data_dir = ( argc > 1 ) ? argv[1] : "data";
+  char rua_32_file[512];
+  char rse_5_file[512];
 
-  test01 ( "rua_32.txt" );
-  test01 ( "rse_5.txt" );
+  snprintf ( rua_32_file, sizeof ( rua_32_file ), "%s/rua_32.txt", data_dir );
+  snprintf ( rse_5_file, sizeof ( rse_5_file ), "%s/rse_5.txt", data_dir );
+
+  timestamp ( );
+  printf ( "\n" );
+  printf ( "HB_IO_PRB\n" );
+  printf ( "  C version\n" );
+  printf ( "  Test the HB_IO library.\n" );
+
+  test01 ( rua_32_file );
+  test01 ( rse_5_file );
   test02 ( );
-  test03 ( "rua_32.txt" );
-  test03 ( "rse_5.txt" );
+  test03 ( rua_32_file );
+  test03 ( rse_5_file );
   test04 ( );
-  test05 ( "rua_32.txt" );
-  test05 ( "rse_5.txt" );
+  test05 ( rua_32_file );
+  test05 ( rse_5_file );
   test06 ( );
-  test07 ( "rua_32.txt" );
+  test07 ( rua_32_file );
   test08 ( );
-  test09 ( "rua_32.txt" );
+  test09 ( rua_32_file );
   test10 ( );
   test11 ( );
   test12 ( );
-//
-//  Terminate.
-//
-  cout << "\n";
-  cout << "HB_IO_PRB:\n";
-  cout << "  Normal end of execution.\n";
-  cout << "\n";
+/*
+  Terminate.
+*/
+  printf ( "\n" );
+  printf ( "HB_IO_PRB:\n" );
+  printf ( "  Normal end of execution.\n" );
+  printf ( "\n" );
   timestamp ( );
 
   return 0;
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test01 ( string input_file )
+void test01 ( const char *input_file )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST01 tests HB_HEADER_READ;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    01 March 2007
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST01 tests HB_HEADER_READ;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    01 March 2007
+
+  Author:
+
+    John Burkardt
+*/
 {
   int indcrd;
   char *indfmt = NULL;
-  ifstream input;
+  FILE *input;
   char *key = NULL;
   char *mxtype = NULL;
   int ncol;
@@ -126,19 +130,19 @@ void test01 ( string input_file )
   int valcrd;
   char *valfmt = NULL;
 
-  cout << " \n";
-  cout << "TEST01\n";
-  cout << "  HB_HEADER_READ reads the header of an HB file.\n";
-  cout << "\n";
-  cout << "  Reading the file '" << input_file << "'.\n";
+  printf ( " \n" );
+  printf ( "TEST01\n" );
+  printf ( "  HB_HEADER_READ reads the header of an HB file.\n" );
+  printf ( "\n" );
+  printf ( "  Reading the file '%s'.\n", input_file );
 
-  input.open ( input_file.c_str ( ) );
+  input = fopen ( input_file, "rt" );
 
   if ( !input )
   {
-    cout << "\n";
-    cout << "TEST01 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST01 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
@@ -146,74 +150,74 @@ void test01 ( string input_file )
     &valcrd, &rhscrd, &mxtype, &nrow, &ncol, &nnzero, &neltvl, &ptrfmt, 
     &indfmt, &valfmt, &rhsfmt, &rhstyp, &nrhs, &nrhsix );
 
-  input.close ( );
-//
-//  Print out the  header information.
-//
+  fclose ( input );
+/*
+  Print out the  header information.
+*/
   hb_header_print ( title, key, totcrd, ptrcrd, indcrd, valcrd, 
     rhscrd, mxtype, nrow, ncol, nnzero, neltvl, ptrfmt, indfmt, valfmt, 
     rhsfmt, rhstyp, nrhs, nrhsix );
 
   return;
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test02 ( void )
+void test02 ( )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST02 tests HB_HEADER_WRITE;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    01 March 2007
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST02 tests HB_HEADER_WRITE;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    21 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
   int indcrd = 8;
   char indfmt[17] = "(16I5)";
   char key[9] = "RUA_32";
-  char mxtype[4] = "PUA";
+  char mxtype[4] = "RUA";
   int ncol = 32;
   int neltvl = 0;
   int nnzero = 126;
   int nrhs = 0;
   int nrhsix = 0;
   int nrow = 32;
-  ofstream output;
-  string output_file = "rua_32_header.txt";
+  FILE *output;
+  char output_file[] = "rua_32_header.txt";
   int ptrcrd = 3;
   char ptrfmt[17] = "(16I5)";
   int rhscrd = 0;
   char rhsfmt[21] = " ";
   char rhstyp[4] = "   ";
-  char title[73] = "1Real unsymmetric assembled matrix based on IBM32";
+  char title[] = "1Real unsymmetric assembled matrix based on IBM32";
   int totcrd = 11;
   int valcrd = 0;
   char valfmt[21] = " ";
 
-  cout << "\n";
-  cout << "TEST02\n";
-  cout << "  HB_HEADER_WRITE writes the header of an HB file.\n";
-  cout << "\n";
-  cout << "  Writing the file '" << output_file << "'.\n";
+  printf ( "\n" );
+  printf ( "TEST02\n" );
+  printf ( "  HB_HEADER_WRITE writes the header of an HB file.\n" );
+  printf ( "\n" );
+  printf ( "  Writing the file '%s'.\n", output_file );
 
-  output.open ( output_file.c_str ( ) );
+  output = fopen ( output_file, "wt" );
 
   if ( !output )
   {
-    cout << "\n";
-    cout << "TEST02 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST02 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
@@ -221,37 +225,37 @@ void test02 ( void )
     valcrd, rhscrd, mxtype, nrow, ncol, nnzero, neltvl, ptrfmt, indfmt, 
     valfmt, rhsfmt, rhstyp, nrhs, nrhsix );
 
-  output.close ( );
+  fclose ( output );
 
   return;
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test03 ( string input_file )
+void test03 ( const char *input_file )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST03 tests HB_STRUCTURE_READ;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    01 March 2007
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST03 tests HB_STRUCTURE_READ;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
   int *colptr = NULL;
   int indcrd;
   char *indfmt = NULL;
-  ifstream input;
+  FILE *input;
   char *key = NULL;
   char *mxtype = NULL;
   int ncol;
@@ -271,91 +275,91 @@ void test03 ( string input_file )
   int valcrd;
   char *valfmt = NULL;
 
-  cout << "\n";
-  cout << "TEST03\n";
-  cout << "  HB_STRUCTURE_READ reads the structure of an HB file.\n";
-  cout << "\n";
-  cout << "  Reading the file '" << input_file << "'.\n";
+  printf ( "\n" );
+  printf ( "TEST03\n" );
+  printf ( "  HB_STRUCTURE_READ reads the structure of an HB file.\n" );
+  printf ( "\n" );
+  printf ( "  Reading the file '%s'.\n", input_file );
 
-  input.open ( input_file.c_str ( ) );
+  input = fopen ( input_file, "rt" );
 
   if ( !input )
   {
-    cout << "\n";
-    cout << "TEST03 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST03 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
-  cout << "  Reading the header.\n";
+  printf ( "  Reading the header.\n" );
 
   hb_header_read ( input, &title, &key, &totcrd, &ptrcrd, &indcrd, 
     &valcrd, &rhscrd, &mxtype, &nrow, &ncol, &nnzero, &neltvl, &ptrfmt, 
     &indfmt, &valfmt, &rhsfmt, &rhstyp, &nrhs, &nrhsix );
 
-  colptr = new int[ncol+1];
+  colptr = ( int * ) malloc ( ( ncol + 1 ) * sizeof ( int ) );
 
   if ( mxtype[2] == 'A' )
   {
-    rowind = new int[nnzero];
+    rowind = ( int * ) malloc ( nnzero * sizeof ( int ) );
   }
   else if ( mxtype[2] == 'E' )
   {
-    rowind = new int[neltvl];
+    rowind = ( int * ) malloc ( neltvl * sizeof ( int ) );
   }
   else
   {
-    cout << "\n";
-    cout << "TEST03 - Warning!\n";
-    cout << "  Illegal value of MXTYPE character 3 = " << mxtype[2] << "\n";
+    printf ( "\n" );
+    printf ( "TEST03 - Warning!\n" );
+    printf ( "  Illegal value of MXTYPE character 3 = '%c'\n", mxtype[2] );
     return;
   }
 
-  cout << "  Reading the structure.\n";
+  printf ( "  Reading the structure.\n" );
 
   hb_structure_read ( input, ncol, mxtype, nnzero, neltvl, 
     ptrcrd, ptrfmt, indcrd, indfmt, colptr, rowind );
 
-  input.close ( );
+  fclose ( input );
 
-  cout << "\n";
-  cout << title << "\n";
-  cout << "  KEY =    '" << key << "'.\n";
-  cout << "\n";
-  cout << "  NROW =   " << nrow   << "\n";
-  cout << "  NCOL =   " << ncol   << "\n";
-  cout << "  NNZERO = " << nnzero << "\n";
-  cout << "  NELTVL = " << neltvl << "\n";
+  printf ( "\n" );
+  printf ( "  '%s'\n", title );
+  printf ( "  KEY =    '%s'.\n", key );
+  printf ( "\n" );
+  printf ( "  NROW =   %d\n", nrow );
+  printf ( "  NCOL =   %d\n", ncol );
+  printf ( "  NNZERO = %d\n", nnzero );
+  printf ( "  NELTVL = %d\n", neltvl );
 
   hb_structure_print ( ncol, mxtype, nnzero, neltvl, colptr, rowind );
 
-  delete [] colptr;
-  delete [] rowind;
+  free ( colptr );
+  free ( rowind );
 
   return;
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test04 ( void )
+void test04 ( )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST04 tests HB_STRUCTURE_WRITE;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    01 March 2007
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST04 tests HB_STRUCTURE_WRITE;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
 # define NCOL 32
 # define NELTVL 0
@@ -368,8 +372,8 @@ void test04 ( void )
     121, 124, 127 };
   char indfmt[17] = "(16I5)";
   char mxtype[4] = "RUA";
-  ofstream output;
-  string output_file = "rua_32_structure.txt";
+  FILE *output;
+  char output_file[] = "rua_32_structure.txt";
   char ptrfmt[17] = "(16I5)";
   int rowind[NNZERO] = {
     1,    2,    3,    4,    7,   26,    1,    2,    9,   21, 
@@ -386,59 +390,59 @@ void test04 ( void )
    28,    3,    5,   27,   29,   32,   12,   17,   23,   30, 
    13,   14,   31,   24,   28,   32 };
 
-  cout << "\n";
-  cout << "TEST04\n";
-  cout << "  HB_STRUCTURE_WRITE writes the structure of an HB file.\n";
-  cout << "\n";
-  cout << "  Writing the file '" << output_file << "'.\n";
+  printf ( "\n" );
+  printf ( "TEST04\n" );
+  printf ( "  HB_STRUCTURE_WRITE writes the structure of an HB file.\n" );
+  printf ( "\n" );
+  printf ( "  Writing the file '%s'\n", output_file );
 
-  output.open ( output_file.c_str ( ) );
+  output = fopen ( output_file, "wt" );
 
   if ( !output )
   {
-    cout << "\n";
-    cout << "TEST04 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST04 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
   hb_structure_write ( output, NCOL, mxtype, NNZERO, NELTVL, 
     ptrfmt, indfmt, colptr, rowind );
 
-  output.close ( );
+  fclose ( output );
 
   return;
 # undef NNZERO
 # undef NELTVL
 # undef NCOL
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test05 ( string input_file )
+void test05 ( const char *input_file )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST05 tests HB_VALUES_READ;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    21 January 2014
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST05 tests HB_VALUES_READ;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
   int *colptr = NULL;
   int indcrd;
   char *indfmt = NULL;
-  ifstream input;
+  FILE *input;
   char *key = NULL;
   int khi;
   int klo;
@@ -461,119 +465,119 @@ void test05 ( string input_file )
   char *valfmt = NULL;
   double *values = NULL;
 
-  cout << "\n";
-  cout << "TEST05\n";
-  cout << "  HB_VALUES_READ reads the values of an HB file.\n";
-  cout << "\n";
-  cout << "  Reading the file '" << input_file << "'.\n";
+  printf ( "\n" );
+  printf ( "TEST05\n" );
+  printf ( "  HB_VALUES_READ reads the values of an HB file.\n" );
+  printf ( "\n" );
+  printf ( "  Reading the file '%s'\n", input_file );
 
-  input.open ( input_file.c_str ( ) );
+  input = fopen ( input_file, "rt" );
 
   if ( !input )
   {
-    cout << "\n";
-    cout << "TEST05 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST05 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
-  cout << "  Reading the header.\n";
+  printf ( "  Reading the header.\n" );
 
   hb_header_read ( input, &title, &key, &totcrd, &ptrcrd, &indcrd, 
     &valcrd, &rhscrd, &mxtype, &nrow, &ncol, &nnzero, &neltvl, &ptrfmt, 
     &indfmt, &valfmt, &rhsfmt, &rhstyp, &nrhs, &nrhsix );
 
-  colptr = new int[ncol+1];
+  colptr = ( int * ) malloc ( ( ncol + 1 ) * sizeof ( int ) );
 
   if ( mxtype[2] == 'A' )
   {
-    rowind = new int[nnzero];
+    rowind = ( int * ) malloc ( nnzero * sizeof ( int ) );
   }
   else if ( mxtype[2] == 'E' )
   {
-    rowind = new int[neltvl];
+    rowind = ( int * ) malloc ( neltvl * sizeof ( int ) );
   }
   else
   {
-    cout << "\n";
-    cout << "TEST05 - Warning!\n";
-    cout << "  Illegal value of MXTYPE character 3.\n";
+    printf ( "\n" );
+    printf ( "TEST05 - Warning!\n" );
+    printf ( "  Illegal value of MXTYPE character 3.\n" );
     return;
   }
 
-  cout << "  Reading the structure.\n";
+  printf ( "  Reading the structure.\n" );
 
   hb_structure_read ( input, ncol, mxtype, nnzero, neltvl, 
     ptrcrd, ptrfmt, indcrd, indfmt, colptr, rowind );
 
   if ( mxtype[2] == 'A' )
   {
-    values = new double[nnzero];
+    values = ( double * ) malloc ( nnzero * sizeof ( double ) );
   }
   else if ( mxtype[2] == 'E' )
   {
-    values =  new double[neltvl];
+    values =  ( double * ) malloc ( neltvl * sizeof ( double ) );
   }
   else
   {
-    cout << "\n";
-    cout << "TEST05 - Warning!\n";
-    cout << "  Illegal value of MXTYPE character 3 = " << mxtype[2] << "\n";
+    printf ( "\n" );
+    printf ( "TEST05 - Warning!\n" );
+    printf ( "  Illegal value of MXTYPE character 3 = '%c'\n", mxtype[2] );
     return;
   }
 
-  cout << "  Reading the values.\n";
+  printf ( "  Reading the values.\n" );
 
   hb_values_read ( input, valcrd, mxtype, nnzero, neltvl, valfmt, values );
 
-  input.close ( );
+  fclose ( input );
 
-  cout << "\n";
-  cout << title << "\n";
-  cout << "  KEY =    '" << key << "'.\n";
-  cout << "\n";
-  cout << "  NROW =   " << nrow   << "\n";
-  cout << "  NCOL =   " << ncol   << "\n";
-  cout << "  NNZERO = " << nnzero << "\n";
-  cout << "  NELTVL = " << neltvl << "\n";
+  printf ( "\n" );
+  printf ( "  '%s'\n", title );
+  printf ( "  KEY =    '%s'\n", key );
+  printf ( "\n" );
+  printf ( "  NROW =   %d\n", nrow );
+  printf ( "  NCOL =   %d\n", ncol );
+  printf ( "  NNZERO = %d\n", nnzero );
+  printf ( "  NELTVL = %d\n", neltvl );
 
   hb_values_print ( ncol, colptr, mxtype, nnzero, neltvl, values );
 
-  delete [] colptr;
-  delete [] rowind;
-  delete [] values;
+  free ( colptr );
+  free ( rowind );
+  free ( values );
 
   return;
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test06 ( void )
+void test06 ( )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST06 tests HB_VALUES_WRITE;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    21 January 2014
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST06 tests HB_VALUES_WRITE;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
 # define NELTVL 0
 # define NNZERO 126
 
   char mxtype[4] = "RUA";
-  ofstream output;
-  string output_file = "rua_32_values.txt";
+  FILE *output;
+  char output_file[] = "rua_32_values.txt";
   int valcrd = 13;
   char valfmt[21] = "(10F7.1)";
   double values[NNZERO] = {
@@ -604,52 +608,52 @@ void test06 ( void )
  3113.0, 3114.0, 3131.0, 3224.0, 3228.0, 
  3232.0 };
 
-  cout << "\n";
-  cout << "TEST06\n";
-  cout << "  HB_VALUES_WRITE writes the values of an HB file.\n";
-  cout << "\n";
-  cout << "  Writing the file '" << output_file << "'.\n";
+  printf ( "\n" );
+  printf ( "TEST06\n" );
+  printf ( "  HB_VALUES_WRITE writes the values of an HB file.\n" );
+  printf ( "\n" );
+  printf ( "  Writing the file '%s'\n", output_file );
 
-  output.open ( output_file.c_str ( ) );
+  output = fopen ( output_file, "wt" );
 
   if ( !output )
   {
-    cout << "\n";
-    cout << "TEST06 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST06 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
   hb_values_write ( output, valcrd, mxtype, NNZERO, NELTVL, valfmt, values );
 
-  output.close ( );
+  fclose ( output );
 
   return;
 # undef NELTVL
 # undef NNZERO
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test07 ( string input_file )
+void test07 ( const char *input_file )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST07 tests HB_RHS_READ, HB_GUESS_READ, HB_EXACT_READ;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    21 January 2014
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST07 tests HB_RHS_READ, HB_GUESS_READ, HB_EXACT_READ;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
   int *colptr = NULL;
   double *exact = NULL;
@@ -657,7 +661,7 @@ void test07 ( string input_file )
   int i;
   int indcrd;
   char *indfmt = NULL;
-  ifstream input;
+  FILE *input;
   int j;
   char *key = NULL;
   int khi;
@@ -685,95 +689,95 @@ void test07 ( string input_file )
   char *valfmt = NULL;
   double *values = NULL;
 
-  cout << "\n";
-  cout << "TEST07\n";
-  cout << "  HB_RHS_READ reads right hand sides from an HB file.\n";
-  cout << "  HB_GUESS_READ reads starting guesses from an HB file.\n";
-  cout << "  HB_EXACT_READ reads exact solutions from an HB file.\n";
+  printf ( "\n" );
+  printf ( "TEST07\n" );
+  printf ( "  HB_RHS_READ reads right hand sides from an HB file.\n" );
+  printf ( "  HB_GUESS_READ reads starting guesses from an HB file.\n" );
+  printf ( "  HB_EXACT_READ reads exact solutions from an HB file.\n" );
 
-  cout << "\n";
-  cout << "  Reading the file '" << input_file << "'.\n";
+  printf ( "\n" );
+  printf ( "  Reading the file '%s'\n", input_file );
 
-  input.open ( input_file.c_str ( ) );
+  input = fopen ( input_file, "rt" );
 
   if ( !input )
   {
-    cout << "\n";
-    cout << "TEST07 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST07 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
-  cout << "  Reading the header.\n";
+  printf ( "  Reading the header.\n" );
 
   hb_header_read ( input, &title, &key, &totcrd, &ptrcrd, &indcrd, 
     &valcrd, &rhscrd, &mxtype, &nrow, &ncol, &nnzero, &neltvl, &ptrfmt, 
     &indfmt, &valfmt, &rhsfmt, &rhstyp, &nrhs, &nrhsix );
 
-  colptr = new int[ncol+1];
+  colptr = ( int * ) malloc ( ( ncol + 1 ) * sizeof ( int ) );
 
   if ( mxtype[2] == 'A' )
   {
-    rowind = new int[nnzero];
+    rowind = ( int * ) malloc ( nnzero * sizeof ( int ) );
   }
   else if ( mxtype[2] == 'E' )
   {
-    rowind = new int[neltvl];
+    rowind = ( int * ) malloc ( neltvl * sizeof ( int ) );
   }
   else
   {
-    cout << "\n";
-    cout << "TEST07 - Warning!\n";
-    cout << "  Illegal value of MXTYPE character 3 = " << mxtype[2] << "\n";
-    return;
+    printf ( "\n" );
+    printf ( "TEST07 - Warning!\n" );
+    printf ( "  Illegal value of MXTYPE character 3 = '%c'\n", mxtype[2] );
+    exit ( 1 );
   }
 
-  cout << "  Reading the structure.\n";
+  printf ( "  Reading the structure.\n" );
 
   hb_structure_read ( input, ncol, mxtype, nnzero, neltvl, 
     ptrcrd, ptrfmt, indcrd, indfmt, colptr, rowind );
 
   if ( mxtype[2] == 'A' )
   {
-    values = new double[nnzero];
+    values = ( double * ) malloc ( nnzero * sizeof ( double ) );
   }
   else if ( mxtype[2] == 'E' )
   {
-    values =  new double[neltvl];
+    values =  ( double * ) malloc ( neltvl * sizeof ( double ) );
   }
   else
   {
-    cout << "\n";
-    cout << "TEST07 - Warning!\n";
-    cout << "  Illegal value of MXTYPE character 3 = " << mxtype[2] << "\n";
+    printf ( "\n" );
+    printf ( "TEST07 - Warning!\n" );
+    printf ( "  Illegal value of MXTYPE character 3 = '%c'\n", mxtype[2] );
     return;
   }
 
-  cout << "  Reading the values.\n";
+  printf ( "  Reading the values.\n" );
 
   hb_values_read ( input, valcrd, mxtype, nnzero, neltvl, valfmt, values );
-//
-//  Read the right hand sides.
-//
+/*
+  Read the right hand sides.
+*/
   if ( 0 < rhscrd )
   {
-    cout << "  Reading the right hand side.\n";
+    printf ( "  Reading the right hand side.\n" );
 
     if ( rhstyp[0] == 'F' )
     {
-      rhsval = new double[nrow*nrhs];
+      rhsval = ( double * ) malloc ( nrow * nrhs * sizeof ( double ) );
     }
     else if ( rhstyp[0] == 'M' )
     {
       if ( mxtype[2] == 'A' )
       {
-        rhsptr = new int[nrhs+1];
-        rhsind = new int [nrhsix];
-        rhsvec = new double[nrhsix];
+        rhsptr = ( int * ) malloc ( ( nrhs + 1 ) * sizeof ( int ) );
+        rhsind = ( int * ) malloc ( nrhsix * sizeof ( int ) );
+        rhsvec = ( double * ) malloc ( nrhsix * sizeof ( double ) );
       }
       else if ( mxtype[2] == 'E' )
       {
-        rhsval = new double [nnzero*nrhs];
+        rhsval = ( double * ) malloc ( nnzero * nrhs * sizeof ( double ) );
       }
     }
 
@@ -781,7 +785,7 @@ void test07 ( string input_file )
       rhscrd, ptrfmt, indfmt, rhsfmt, mxtype, rhstyp, rhsval, 
       rhsind, rhsptr, rhsvec );
 
-    cout << "  Done reading the right hand side.\n";
+    printf ( "  Done reading the right hand side.\n" );
 
     if ( rhstyp[0] == 'F' )
     {
@@ -797,27 +801,27 @@ void test07 ( string input_file )
     {
       r8mat_print_some ( nnzero, nrhs, rhsval, 1, 1, 5, 5, "  Part of RHS" );
     }
-//
-//  Read the starting guesses.
-//
+/*
+  Read the starting guesses.
+*/
     if ( rhstyp[1] == 'G' )
     {
-      cout << "  Reading the starting guesses.\n";
+      printf ( "  Reading the starting guesses.\n" );
 
-      guess = new double[nrow*nrhs];
+      guess = ( double * ) malloc ( nrow * nrhs * sizeof ( double ) );
 
       hb_guess_read ( input, nrow, nrhs, rhscrd, rhsfmt, rhstyp, guess );
 
       r8mat_print_some ( nrow, nrhs, guess, 1, 1, 5, 5, "  Part of GUESS" );
     }
-//
-//  Read the exact solutions.
-//
+/*
+  Read the exact solutions.
+*/
     if ( rhstyp[2] == 'X' )
     {
-      cout << "  Reading the exact solutions.\n";
+      printf ( "  Reading the exact solutions.\n" );
 
-      exact = new double[nrow*nrhs];
+      exact = ( double * ) malloc ( nrow * nrhs * sizeof ( double ) );
 
       hb_exact_read ( input, nrow, nrhs, rhscrd, rhsfmt, rhstyp, exact );
 
@@ -825,69 +829,69 @@ void test07 ( string input_file )
     }
   }
 
-  input.close ( );
+  fclose ( input );
 
   if ( colptr )
   {
-    delete [] colptr;
+    free ( colptr );
   }
   if ( exact )
   {
-    delete [] exact;
+    free ( exact );
   }
   if ( guess )
   {
-    delete [] guess;
+    free ( guess );
   }
   if ( rhsind )
   {
-    delete [] rhsind;
+    free ( rhsind );
   }
   if ( rhsptr )
   {
-    delete [] rhsptr;
+    free ( rhsptr );
   }
   if ( rhsval )
   {
-    delete [] rhsval;
+    free ( rhsval );
   }
   if ( rhsvec )
   {
-    delete [] rhsvec;
+    free ( rhsvec );
   }
   if ( rowind )
   {
-    delete [] rowind;
+    free ( rowind );
   }
   if ( values )
   {
-    delete [] values;
+    free ( values );
   }
 
   return;
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test08 ( void )
+void test08 ( )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST08 tests HB_RHS_WRITE, HB_GUESS_WRITE, HB_EXACT_WRITE;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    21 January 2014
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST08 tests HB_RHS_WRITE, HB_GUESS_WRITE, HB_EXACT_WRITE;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
 # define NELTVL 0
 # define NNZERO 126
@@ -907,8 +911,8 @@ void test08 ( void )
     1.0,   1.0 };
   char indfmt[17] = "(16I5)";
   char mxtype[4] = "RUA";
-  ofstream output;
-  string output_file = "rua_32_rhs.txt";
+  FILE *output;
+  char output_file[] = "rua_32_rhs.txt";
   char ptrfmt[17] = "(16I5)";
   int rhscrd = 12;
   char rhsfmt[21] = "(10F7.1)";
@@ -922,39 +926,39 @@ void test08 ( void )
   double *rhsvec = NULL;
   char rhstyp[4] = "FGX";
 
-  cout << "\n";
-  cout << "TEST08\n";
-  cout << "  HB_RHS_WRITE writes the right hand sides to an HB file.\n";
-  cout << "  HB_GUESS_WRITE writes starting guesses to an HB file.\n";
-  cout << "  HB_EXACT_WRITE writes exact solutions to an HB file.\n";
-  cout << "\n";
-  cout << "  Writing the file '" << output_file << "'.\n";
+  printf ( "\n" );
+  printf ( "TEST08\n" );
+  printf ( "  HB_RHS_WRITE writes the right hand sides to an HB file.\n" );
+  printf ( "  HB_GUESS_WRITE writes starting guesses to an HB file.\n" );
+  printf ( "  HB_EXACT_WRITE writes exact solutions to an HB file.\n" );
+  printf ( "\n" );
+  printf ( "  Writing the file '%s'\n", output_file );
 
-  output.open ( output_file.c_str ( ) );
+  output = fopen ( output_file, "wt" );
 
   if ( !output )
   {
-    cout << "\n";
-    cout << "TEST08 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST08 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
-//
-//  Write the right hand sides.
-//
+/*
+  Write the right hand sides.
+*/
   hb_rhs_write ( output, NROW, NNZERO, NRHS, NRHSIX, 
     rhscrd, ptrfmt, indfmt, rhsfmt, mxtype, rhstyp, rhsval, 
     rhsind, rhsptr, rhsvec );
-//
-//  Write the right hand sides.
-//
+/*
+  Write the right hand sides.
+*/
   hb_guess_write ( output, NROW, NRHS, rhscrd, rhsfmt, rhstyp, guess );
-//
-//  Write the right hand sides.
-//
+/*
+  Write the right hand sides.
+*/
   hb_exact_write ( output, NROW, NRHS, rhscrd, rhsfmt, rhstyp, exact );
 
-  output.close ( );
+  fclose ( output );
 
   return;
 # undef NELTVL
@@ -963,28 +967,28 @@ void test08 ( void )
 # undef NRHSIX
 # undef NROW
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test09 ( string input_file )
+void test09 ( const char *input_file )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST09 tests HB_FILE_READ;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    21 January 2014
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST09 tests HB_FILE_READ;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
   int *colptr = NULL;
   double *exact = NULL;
@@ -992,7 +996,7 @@ void test09 ( string input_file )
   int i;
   int indcrd;
   char *indfmt = NULL;
-  ifstream input;
+  FILE *input;
   int j;
   char *key = NULL;
   int khi;
@@ -1020,21 +1024,21 @@ void test09 ( string input_file )
   char *valfmt = NULL;
   double *values = NULL;
 
-  cout << "\n";
-  cout << "TEST09\n";
-  cout << "  HB_FILE_READ reads all the data in an HB file.\n";
-  cout << "  HB_FILE_MODULE is the module that stores the data.\n";
+  printf ( "\n" );
+  printf ( "TEST09\n" );
+  printf ( "  HB_FILE_READ reads all the data in an HB file.\n" );
+  printf ( "  HB_FILE_MODULE is the module that stores the data.\n" );
 
-  cout << "\n";
-  cout << "  Reading the file '" << input_file << "'.\n";
+  printf ( "\n" );
+  printf ( "  Reading the file '%s'\n", input_file );
 
-  input.open ( input_file.c_str ( ) );
+  input = fopen ( input_file, "rt" );
 
   if ( !input )
   {
-    cout << "\n";
-    cout << "TEST09 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST09 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
@@ -1043,26 +1047,26 @@ void test09 ( string input_file )
     &ptrfmt, &indfmt, &valfmt, &rhsfmt, &rhstyp, &nrhs, &nrhsix, 
     &colptr, &rowind, &values, &rhsval, &rhsptr, &rhsind, &rhsvec, 
     &guess, &exact );
-//
-//  Print out the header information.
-//
+/*
+  Print out the header information.
+*/
   hb_header_print ( title, key, totcrd, ptrcrd, indcrd, valcrd, 
     rhscrd, mxtype, nrow, ncol, nnzero, neltvl, ptrfmt, indfmt, valfmt, 
     rhsfmt, rhstyp, nrhs, nrhsix );
-//
-//  Print the structure information.
-//
+/*
+  Print the structure information.
+*/
   hb_structure_print ( ncol, mxtype, nnzero, neltvl, colptr, rowind );
-//
-//  Print the values.
-//
+/*
+  Print the values.
+*/
   hb_values_print ( ncol, colptr, mxtype, nnzero, neltvl, values );
 
   if ( 0 < rhscrd )
   {
-//
-//  Print a bit of the right hand sides.
-//
+/*
+  Print a bit of the right hand sides.
+*/
     if ( rhstyp[0] == 'F' )
     {
       r8mat_print_some ( nrow, nrhs, rhsval, 1, 1, 5, 5, "  Part of RHS" );
@@ -1077,16 +1081,16 @@ void test09 ( string input_file )
     {
       r8mat_print_some ( nnzero, nrhs, rhsval, 1, 1, 5, 5, "  Part of RHS" );
     }
-//
-//  Print a bit of the starting guesses.
-//
+/*
+  Print a bit of the starting guesses.
+*/
     if ( rhstyp[1] == 'G' )
     {
       r8mat_print_some ( nrow, nrhs, guess, 1, 1, 5, 5, "  Part of GUESS" );
     }
-//
-//  Print a bit of the exact solutions.
-//
+/*
+  Print a bit of the exact solutions.
+*/
     if ( rhstyp[2] == 'X' )
     {
       r8mat_print_some ( nrow, nrhs, exact, 1, 1, 5, 5, "  Part of EXACT" );
@@ -1094,69 +1098,69 @@ void test09 ( string input_file )
 
   }
 
-  input.close ( );
+  fclose ( input );
 
   if ( colptr )
   {
-    delete [] colptr;
+    free ( colptr );
   }
   if ( exact )
   {
-    delete [] exact;
+    free ( exact );
   }
   if ( guess )
   {
-    delete [] guess;
+    free ( guess );
   }
   if ( rhsind )
   {
-    delete [] rhsind;
+    free ( rhsind );
   }
   if ( rhsptr )
   {
-    delete [] rhsptr;
+    free ( rhsptr );
   }
   if ( rhsval )
   {
-    delete [] rhsval;
+    free ( rhsval );
   }
   if ( rhsvec )
   {
-    delete [] rhsvec;
+    free ( rhsvec );
   }
   if ( rowind )
   {
-    delete [] rowind;
+    free ( rowind );
   }
   if ( values )
   {
-    delete [] values;
+    free ( values );
   }
 
   return;
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test10 ( void )
+void test10 ( )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST10 tests HB_FILE_WRITE;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    21 January 2014
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST10 tests HB_FILE_WRITE;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
 # define NCOL 32
 # define NELTVL 0
@@ -1184,8 +1188,8 @@ void test10 ( void )
   char indfmt[17] = "(16I5)";
   char key[9] = "RUA_32";
   char mxtype[4] = "RUA";
-  string output_file = "rua_32_file.txt";
-  ofstream output;
+  char output_file[] = "rua_32_file.txt";
+  FILE *output;
   int ptrcrd = 3;
   char ptrfmt[17] = "(16I5)";
   int rhscrd = 12;
@@ -1245,19 +1249,19 @@ void test10 ( void )
  3113.0, 3114.0, 3131.0, 3224.0, 3228.0, 
  3232.0 };
 
-  cout << "\n";
-  cout << "TEST10\n";
-  cout << "  HB_FILE_WRITE writes an HB file.\n";
-  cout << "\n";
-  cout << "  Writing the file '" << output_file << "'.\n";
+  printf ( "\n" );
+  printf ( "TEST10\n" );
+  printf ( "  HB_FILE_WRITE writes an HB file.\n" );
+  printf ( "\n" );
+  printf ( "  Writing the file '%s'\n", output_file );
 
-  output.open ( output_file.c_str ( ) );
+  output = fopen ( output_file, "wt" );
 
   if ( !output )
   {
-    cout << "\n";
-    cout << "TEST10 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST10 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
@@ -1266,7 +1270,7 @@ void test10 ( void )
     valfmt, rhsfmt, rhstyp, NRHS, NRHSIX, colptr, rowind, values, 
     rhsval, rhsptr, rhsind, rhsvec, guess, exact );
 
-  output.close ( );
+  fclose ( output );
 
   return;
 # undef NCOL
@@ -1276,28 +1280,28 @@ void test10 ( void )
 # undef NRHSIX
 # undef NROW
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test11 ( void )
+void test11 ( )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST11 tests HB_FILE_WRITE;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    21 January 2014
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST11 tests HB_FILE_WRITE;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
 # define NCOL 32
 # define NELTVL 0
@@ -1333,8 +1337,8 @@ void test11 ( void )
   char indfmt[17] = "(16I5)";
   char key[9] = "RUA_32";
   char mxtype[4] = "RUA";
-  string output_file = "rua_32_ax.txt";
-  ofstream output;
+  char output_file[] = "rua_32_ax.txt";
+  FILE *output;
   int ptrcrd = 3;
   char ptrfmt[17] = "(16I5)";
   int rhscrd = 12;
@@ -1390,38 +1394,38 @@ void test11 ( void )
  3113.0, 3114.0, 3131.0, 3224.0, 3228.0, 
  3232.0 };
 
-  cout << "\n";
-  cout << "TEST11\n";
-  cout << "  HB_MATVEC_A_MEM multiplies a matrix times a vector.\n";
-  cout << "\n";
-  cout << "  This particular version assumes:\n";
-  cout << "  * the matrix is in ""A"" format (assembled),\n";
-  cout << "  * the matrix and vectors can fit in memory,\n";
-  cout << "  * the matrix and multiplicand have been read into\n";
-  cout << "    memory before the routine is called.\n";
-  cout << "\n";
-  cout << "  For this example, the first vector X is zero except\n";
-  cout << "  for a 1 in row 10.  This means A*X should return\n";
-  cout << "  column 10 of A.\n";
-  cout << "\n";
-  cout << "  The second vector X is all 1's.  A*X should be\n";
-  cout << "  the sum of the entries of each row.\n";
+  printf ( "\n" );
+  printf ( "TEST11\n" );
+  printf ( "  HB_MATVEC_A_MEM multiplies a matrix times a vector.\n" );
+  printf ( "\n" );
+  printf ( "  This particular version assumes:\n" );
+  printf ( "  * the matrix is in ""A"" format (assembled),\n" );
+  printf ( "  * the matrix and vectors can fit in memory,\n" );
+  printf ( "  * the matrix and multiplicand have been read into\n" );
+  printf ( "    memory before the routine is called.\n" );
+  printf ( "\n" );
+  printf ( "  For this example, the first vector X is zero except\n" );
+  printf ( "  for a 1 in row 10.  This means A*X should return\n" );
+  printf ( "  column 10 of A.\n" );
+  printf ( "\n" );
+  printf ( "  The second vector X is all 1's.  A*X should be\n" );
+  printf ( "  the sum of the entries of each row.\n" );
 
   rhsval = hb_matvec_a_mem ( NROW, NCOL, NNZERO, NRHS, colptr, rowind, values,
     exact );
 
   r8mat_print ( NROW, NRHS, rhsval,  "  The product vectors A*X" );
 
-  cout << "\n";
-  cout << "  Writing the file '" << output_file << "'.\n";
+  printf ( "\n" );
+  printf ( "  Writing the file '%s'\n", output_file );
 
-  output.open ( output_file.c_str ( ) );
+  output = fopen ( output_file, "wt" );
 
   if ( !output )
   {
-    cout << "\n";
-    cout << "TEST11 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST11 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
@@ -1430,9 +1434,9 @@ void test11 ( void )
     valfmt, rhsfmt, rhstyp, NRHS, NRHSIX, colptr, rowind, values, 
     rhsval, rhsptr, rhsind, rhsvec, guess, exact );
 
-  output.close ( );
+  fclose ( output );
 
-  delete [] rhsval;
+  free ( rhsval );
 
   return;
 # undef NCOL
@@ -1442,28 +1446,28 @@ void test11 ( void )
 # undef NRHSIX
 # undef NROW
 }
-//****************************************************************************80
+/******************************************************************************/
 
-void test12 ( void )
+void test12 ( )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TEST12 tests HB_FILE_WRITE;
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    21 January 2014
-//
-//  Author:
-//
-//    John Burkardt
-//
+/******************************************************************************/
+/*
+  Purpose:
+
+    TEST12 tests HB_FILE_WRITE;
+
+  Licensing:
+
+    This code is distributed under the GNU LGPL license. 
+
+  Modified:
+
+    22 January 2014
+
+  Author:
+
+    John Burkardt
+*/
 {
 # define NCOL 32
 # define NELTVL 0
@@ -1499,8 +1503,8 @@ void test12 ( void )
   char indfmt[17] = "(16I5)";
   char key[9] = "RUA_32";
   char mxtype[4] = "RUA";
-  string output_file = "rua_32_xa.txt";
-  ofstream output;
+  char output_file[] = "rua_32_xa.txt";
+  FILE *output;
   int ptrcrd = 3;
   char ptrfmt[17] = "(16I5)";
   int rhscrd = 12;
@@ -1556,38 +1560,38 @@ void test12 ( void )
  3113.0, 3114.0, 3131.0, 3224.0, 3228.0, 
  3232.0 };
 
-  cout << "\n";
-  cout << "TEST12\n";
-  cout << "  HB_VECMAT_A_MEM multiplies a vector times a matrix.\n";
-  cout << "\n";
-  cout << "  This particular version assumes:\n";
-  cout << "  * the matrix is in ""A"" format (assembled),\n";
-  cout << "  * the matrix and vectors can fit in memory,\n";
-  cout << "  * the matrix and multiplicand have been read into\n";
-  cout << "    memory before the routine is called.\n";
-  cout << "\n";
-  cout << "  For this example, the first vector X is zero except\n";
-  cout << "  for a 1 in row 10.  This means A'*X should return\n";
-  cout << "  row 10 of A.\n";
-  cout << "\n";
-  cout << "  The second vector X is all 1's.  A'*X should be\n";
-  cout << "  the sum of the entries of each column.\n";
+  printf ( "\n" );
+  printf ( "TEST12\n" );
+  printf ( "  HB_VECMAT_A_MEM multiplies a vector times a matrix.\n" );
+  printf ( "\n" );
+  printf ( "  This particular version assumes:\n" );
+  printf ( "  * the matrix is in ""A"" format (assembled),\n" );
+  printf ( "  * the matrix and vectors can fit in memory,\n" );
+  printf ( "  * the matrix and multiplicand have been read into\n" );
+  printf ( "    memory before the routine is called.\n" );
+  printf ( "\n" );
+  printf ( "  For this example, the first vector X is zero except\n" );
+  printf ( "  for a 1 in row 10.  This means A'*X should return\n" );
+  printf ( "  row 10 of A.\n" );
+  printf ( "\n" );
+  printf ( "  The second vector X is all 1's.  A'*X should be\n" );
+  printf ( "  the sum of the entries of each column.\n" );
 
   rhsval = hb_vecmat_a_mem ( NROW, NCOL, NNZERO, NRHS, colptr, rowind, values,
     exact );
 
   r8mat_print ( NCOL, NRHS, rhsval,  "  The product vectors A'*X" );
 
-  cout << "\n";
-  cout << "  Writing the file '" << output_file << "'.\n";
+  printf ( "\n" );
+  printf ( "  Writing the file '%s'\n", output_file );
 
-  output.open ( output_file.c_str ( ) );
+  output = fopen ( output_file, "wt" );
 
   if ( !output )
   {
-    cout << "\n";
-    cout << "TEST12 - Warning!\n";
-    cout << "  Error opening the file.\n";
+    printf ( "\n" );
+    printf ( "TEST12 - Warning!\n" );
+    printf ( "  Error opening the file.\n" );
     return;
   }
 
@@ -1596,9 +1600,9 @@ void test12 ( void )
     valfmt, rhsfmt, rhstyp, NRHS, NRHSIX, colptr, rowind, values, 
     rhsval, rhsptr, rhsind, rhsvec, guess, exact );
 
-  output.close ( );
+  fclose ( output );
 
-  delete [] rhsval;
+  free ( rhsval );
 
   return;
 # undef NCOL
