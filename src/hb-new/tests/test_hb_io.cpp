@@ -9,7 +9,7 @@ using namespace std;
 
 # include "hb_io.hpp"
 
-int main ( );
+int main ( int argc, char *argv[] );
 void test01 ( string input_file );
 void test02 ( );
 void test03 ( string input_file );
@@ -25,7 +25,7 @@ void test12 ( );
 
 //****************************************************************************80
 
-int main ( )
+int main ( int argc, char *argv[] )
 
 //****************************************************************************80
 //
@@ -50,24 +50,28 @@ int main ( )
 //    John Burkardt
 //
 {
+  string data_dir = ( argc > 1 ) ? argv[1] : "data";
+  string rua_32_file = data_dir + "/rua_32.txt";
+  string rse_5_file = data_dir + "/rse_5.txt";
+
   hb_io::timestamp ( );
   cout << "\n";
   cout << "HB_IO_PRB\n";
   cout << "  C++ version\n";
   cout << "  Test the HB_IO library.\n";
 
-  test01 ( "rua_32.txt" );
-  test01 ( "rse_5.txt" );
+  test01 ( rua_32_file );
+  test01 ( rse_5_file );
   test02 ( );
-  test03 ( "rua_32.txt" );
-  test03 ( "rse_5.txt" );
+  test03 ( rua_32_file );
+  test03 ( rse_5_file );
   test04 ( );
-  test05 ( "rua_32.txt" );
-  test05 ( "rse_5.txt" );
+  test05 ( rua_32_file );
+  test05 ( rse_5_file );
   test06 ( );
-  test07 ( "rua_32.txt" );
+  test07 ( rua_32_file );
   test08 ( );
-  test09 ( "rua_32.txt" );
+  test09 ( rua_32_file );
   test10 ( );
   test11 ( );
   test12 ( );

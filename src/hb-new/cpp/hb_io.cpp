@@ -608,7 +608,7 @@ void hb_file_read ( ifstream &input, char **title, char **key, int *totcrd,
 //
 //  Read the matrix structure.
 //
-  if ( 0 < ptrcrd )
+  if ( 0 < *ptrcrd )
   {
     if ( (*colptr) )
     {
@@ -617,7 +617,7 @@ void hb_file_read ( ifstream &input, char **title, char **key, int *totcrd,
     (*colptr) = new int[*(ncol)+1];
   }
 
-  if ( 0 < indcrd )
+  if ( 0 < *indcrd )
   {
     if ( (*rowind) )
     {
@@ -649,7 +649,7 @@ void hb_file_read ( ifstream &input, char **title, char **key, int *totcrd,
 //
 //  Read the matrix values.
 //
-  if ( 0 < valcrd )
+  if ( 0 < *valcrd )
   {
     if ( *values )
     {
@@ -1699,6 +1699,8 @@ double *hb_matvec_a_mem ( int nrow, int ncol, int nnzero, int nrhs,
   int rhs;
   int row;
 
+  ( void ) nnzero;
+
   rhsval = new double[nrow*nrhs];
 //
 //  Zero out the result vectors.
@@ -2331,6 +2333,9 @@ void hb_structure_print ( int ncol, char *mxtype, int nnzero, int neltvl,
   int khi;
   int klo;
 
+  ( void ) nnzero;
+  ( void ) neltvl;
+
   if ( mxtype[2] == 'A' )
   {
     cout << "\n";
@@ -2472,6 +2477,10 @@ void hb_structure_read ( ifstream &input, int ncol, char *mxtype, int nnzero,
   int klo;
   char line[255];
   int line_num;
+
+  ( void ) neltvl;
+  ( void ) ptrcrd;
+  ( void ) indcrd;
   int m;
   int number;
   int r;
@@ -2651,6 +2660,8 @@ void hb_structure_write ( ofstream &output, int ncol, char *mxtype,
   int number;
   int r;
   int w;
+
+  ( void ) neltvl;
 
   s_to_format ( ptrfmt, &r, &code, &w, &m );
 
@@ -2841,6 +2852,9 @@ void hb_values_print ( int ncol, int colptr[], char *mxtype, int nnzero,
   int k;
   int khi;
   int klo;
+
+  ( void ) nnzero;
+  ( void ) neltvl;
 
   if ( mxtype[2] == 'A' )
   {
@@ -3241,6 +3255,8 @@ double *hb_vecmat_a_mem ( int nrow, int ncol, int nnzero, int nrhs,
   double *rhsval;
   int rhs;
   int row;
+
+  ( void ) nnzero;
 
   rhsval = new double[ncol*nrhs];
 //
