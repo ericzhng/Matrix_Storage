@@ -1,3 +1,10 @@
+#ifndef ST_IO_H
+#define ST_IO_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 int i4_max ( int i1, int i2 );
 int i4_min ( int i1, int i2 );
 void i4vec_dec ( int n, int a[] );
@@ -21,5 +28,10 @@ void r8st_transpose ( int *m, int *n, int nst, int ist[], int jst[],
   double ast[] );
 void r8st_write ( char *output_filename, int m, int n, int nst, 
   int ist[], int jst[], double ast[] );
-void timestamp ( );
+void timestamp ( void );
 
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* ST_IO_H */

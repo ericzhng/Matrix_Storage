@@ -20,7 +20,20 @@ program main
 !
 !    John Burkardt
 !
+  use st_io
   implicit none
+
+  character ( len = 255 ) :: data_dir
+  character ( len = 255 ) :: kershaw_file
+  integer ( kind = 4 ) :: argc
+
+  argc = command_argument_count ( )
+  if ( argc >= 1 ) then
+    call get_command_argument ( 1, data_dir )
+  else
+    data_dir = 'data'
+  end if
+  kershaw_file = trim ( data_dir ) // '/kershaw_r8.st'
 
   call timestamp ( )
   write ( *, '(a)' ) ' '
@@ -31,7 +44,7 @@ program main
 !  Double precision real tests.
 !
   call r8st_write_test ( )
-  call r8st_read_test ( )
+  call r8st_read_test ( trim ( kershaw_file ) )
   call r8st_sort_a_test ( )
 !
 !  Terminate.
@@ -75,6 +88,7 @@ subroutine r8st_write_test ( )
 !
 !    John Burkardt
 !
+  use st_io
   implicit none
 
   integer ( kind = 4 ), parameter :: m = 5
@@ -87,8 +101,6 @@ subroutine r8st_write_test ( )
     21.0D+00 /)
   integer ( kind = 4 ) i_max
   integer ( kind = 4 ) i_min
-  integer ( kind = 4 ) i4vec_max
-  integer ( kind = 4 ) i4vec_min
   integer ( kind = 4 ), dimension ( nst ) :: ist = (/ &
      5, 1, 1, 3, 1, 5, 5, 2, 3, 4, 2 /)
   integer ( kind = 4 ) j_max
@@ -121,7 +133,7 @@ subroutine r8st_write_test ( )
 
   return
 end
-subroutine r8st_read_test ( )
+subroutine r8st_read_test ( input_filename )
 
 !*****************************************************************************80
 !
@@ -139,12 +151,13 @@ subroutine r8st_read_test ( )
 !
 !    John Burkardt
 !
+  use st_io
   implicit none
 
   real ( kind = 8 ), allocatable, dimension ( : ) :: ast
   integer ( kind = 4 ) i_max
   integer ( kind = 4 ) i_min
-  character ( len = 255 ) :: input_filename = 'kershaw_r8.st'
+  character ( len = * ), intent ( in ) :: input_filename
   integer ( kind = 4 ), allocatable, dimension ( : ) :: ist
   integer ( kind = 4 ) j_max
   integer ( kind = 4 ) j_min
@@ -210,6 +223,7 @@ subroutine r8st_sort_a_test ( )
 !
 !    John Burkardt
 !
+  use st_io
   implicit none
 
   integer ( kind = 4 ), parameter :: m = 5
@@ -222,8 +236,6 @@ subroutine r8st_sort_a_test ( )
     21.0D+00 /)
   integer ( kind = 4 ) i_max
   integer ( kind = 4 ) i_min
-  integer ( kind = 4 ) i4vec_max
-  integer ( kind = 4 ) i4vec_min
   integer ( kind = 4 ), dimension ( nst ) :: ist = (/ &
      5, 1, 1, 3, 1, 5, 5, 2, 3, 4, 2 /)
   integer ( kind = 4 ) j_max

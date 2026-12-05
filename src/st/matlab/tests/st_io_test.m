@@ -16,7 +16,9 @@ function st_io_test ( )
 %
 %    John Burkardt
 %
-  addpath ( './src' );
+  test_dir = fileparts ( mfilename ( 'fullpath' ) );
+  src_dir = fullfile ( test_dir, '..', 'src' );
+  addpath ( src_dir );
 
   timestamp ( );
   fprintf ( 1, '\n' );
@@ -56,7 +58,7 @@ function st_io_test ( )
   fprintf ( 1, '\n' );
   timestamp ( );
 
-  rmpath ( './src' );
+  rmpath ( src_dir );
 
   return
 end

@@ -520,6 +520,9 @@ void r8st_data_read ( string input_filename, int m, int n, int nst,
   int j;
   int k;
 
+  ( void ) m;
+  ( void ) n;
+
   input.open ( input_filename.c_str ( ) );
 
   for ( k = 0; k < nst; k++ )
@@ -825,6 +828,9 @@ void r8st_sort_a ( int m, int n, int nst, int ist[], int jst[], double ast[] )
   int isgn;
   int j;
   int rij;
+
+  ( void ) m;
+  ( void ) n;
 //
 //  Initialize.
 //
@@ -930,6 +936,8 @@ void r8st_transpose ( int &m, int &n, int nst, int ist[], int jst[],
   int k;
   int t;
 
+  ( void ) ast;
+
   t    = m;
   m = n;
   n = t;
@@ -983,6 +991,9 @@ void r8st_write ( string output_filename, int m, int n, int nst, int ist[],
 {
   ofstream output;
   int k;
+
+  ( void ) m;
+  ( void ) n;
 
   output.open ( output_filename.c_str ( ) );
 

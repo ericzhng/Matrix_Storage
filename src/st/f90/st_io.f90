@@ -1,3 +1,9 @@
+module st_io
+
+  implicit none
+
+contains
+
 subroutine get_unit ( iunit )
 
 !*****************************************************************************80
@@ -783,6 +789,10 @@ subroutine r8st_sort_a ( m, n, nst, ist, jst, ast )
   integer ( kind = 4 ) m
   integer ( kind = 4 ) n
   integer ( kind = 4 ) rij
+
+  if ( m < 0 .or. n < 0 ) then
+    return
+  end if
 !
 !  Initialize.
 !
@@ -890,6 +900,10 @@ subroutine r8st_transpose ( m, n, nst, ist, jst, ast )
   integer ( kind = 4 ) n
   integer ( kind = 4 ) t
 
+  if ( size ( ast ) < 0 ) then
+    return
+  end if
+
   t = m
   m = n
   n = t
@@ -950,6 +964,10 @@ subroutine r8st_write ( output_filename, m, n, nst, ist, jst, ast )
   integer ( kind = 4 ) n
   character ( len = * ) output_filename
   integer ( kind = 4 ) output_unit
+
+  if ( m < 0 .or. n < 0 ) then
+    return
+  end if
 
   call get_unit ( output_unit )
 
@@ -1045,3 +1063,5 @@ subroutine timestamp ( )
 
   return
 end
+
+end module st_io

@@ -9,14 +9,14 @@ using namespace std;
 
 # include "st_io.hpp"
 
-int main ( );
+int main ( int argc, char *argv[] );
 void r8st_write_test ( );
-void r8st_read_test ( );
+void r8st_read_test ( const string &input_filename );
 void r8st_sort_a_test ( );
 
 //****************************************************************************80
 
-int main ( )
+int main ( int argc, char *argv[] )
 
 //****************************************************************************80
 //
@@ -41,6 +41,9 @@ int main ( )
 //    John Burkardt
 //
 {
+  string data_dir = ( argc > 1 ) ? argv[1] : "data";
+  string kershaw_file = data_dir + "/kershaw_r8.st";
+
   timestamp ( );
   cout << "\n";
   cout << "ST_IO_TEST:\n";
@@ -50,7 +53,7 @@ int main ( )
 //  Real double precision tests.
 //
   r8st_write_test ( );
-  r8st_read_test ( );
+  r8st_read_test ( kershaw_file );
   r8st_sort_a_test ( );
 //
 //  Terminate.
@@ -142,7 +145,7 @@ void r8st_write_test ( )
 }
 //****************************************************************************80
 
-void r8st_read_test ( )
+void r8st_read_test ( const string &input_filename )
 
 //****************************************************************************80
 //
@@ -166,7 +169,6 @@ void r8st_read_test ( )
   double *ast;
   int i_max;
   int i_min;
-  string input_filename = "kershaw_r8.st";
   int *ist;
   int j_max;
   int j_min;

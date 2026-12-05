@@ -6,14 +6,14 @@
 
 # include "st_io.h"
 
-int main ( );
-void r8st_write_test ( );
-void r8st_read_test ( );
-void r8st_sort_a_test ( );
+int main ( int argc, char *argv[] );
+void r8st_write_test ( void );
+void r8st_read_test ( char *input_filename );
+void r8st_sort_a_test ( void );
 
 /******************************************************************************/
 
-int main ( )
+int main ( int argc, char *argv[] )
 
 /******************************************************************************/
 /*
@@ -38,6 +38,11 @@ int main ( )
     John Burkardt
 */
 {
+  const char *data_dir = ( argc > 1 ) ? argv[1] : "data";
+  char kershaw_file[512];
+
+  snprintf ( kershaw_file, sizeof ( kershaw_file ), "%s/kershaw_r8.st", data_dir );
+
   timestamp ( );
   printf ( "\n" );
   printf ( "ST_IO_TEST:\n" );
@@ -47,7 +52,7 @@ int main ( )
   Real double precision tests.
 */
   r8st_write_test ( );
-  r8st_read_test ( );
+  r8st_read_test ( kershaw_file );
   r8st_sort_a_test ( );
 /*
   Terminate.
@@ -139,7 +144,7 @@ void r8st_write_test ( )
 }
 /******************************************************************************/
 
-void r8st_read_test ( )
+void r8st_read_test ( char *input_filename )
 
 /******************************************************************************/
 /*
@@ -161,7 +166,6 @@ void r8st_read_test ( )
 */
 {
   double *ast;
-  char input_filename[] = "kershaw_r8.st";
   int i_max;
   int i_min;
   int *ist;

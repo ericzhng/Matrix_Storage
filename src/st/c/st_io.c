@@ -518,6 +518,9 @@ file.
   int k;
   int num;
 
+  ( void ) m;
+  ( void ) n;
+
   input = fopen ( input_filename, "rt" );
 
   for ( k = 0; k < nst; k++ )
@@ -817,6 +820,9 @@ void r8st_sort_a ( int m, int n, int nst, int ist[], int jst[], double ast[] )
   int isgn;
   int j;
   int rij;
+
+  ( void ) m;
+  ( void ) n;
 /*
   Initialize.
 */
@@ -921,6 +927,8 @@ void r8st_transpose ( int *m, int *n, int nst, int ist[], int jst[],
 {
   int k;
   int t;
+
+  ( void ) ast;
   
   t  = *m;
   *m = *n;
@@ -975,6 +983,9 @@ void r8st_write ( char *output_filename, int m, int n, int nst, int ist[],
 {
   FILE *output;
   int k;
+
+  ( void ) m;
+  ( void ) n;
 
   output = fopen ( output_filename, "wt" );
 
