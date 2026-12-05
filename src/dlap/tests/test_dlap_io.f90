@@ -20,7 +20,22 @@ program main
 !
 !    John Burkardt
 !
+  use dlap_io
   implicit none
+
+  character ( len = 255 ) :: data_dir
+  character ( len = 255 ) :: a5by5_file
+  character ( len = 255 ) :: a5by5_sym_file
+  integer ( kind = 4 ) :: argc
+
+  argc = command_argument_count ( )
+  if ( argc >= 1 ) then
+    call get_command_argument ( 1, data_dir )
+  else
+    data_dir = 'data'
+  end if
+  a5by5_file = trim ( data_dir ) // '/a5by5.dlap'
+  a5by5_sym_file = trim ( data_dir ) // '/a5by5_sym.dlap'
 
   call timestamp ( )
   write ( *, '(a)' ) ' '
@@ -29,9 +44,9 @@ program main
   write ( *, '(a)' ) '  Test the DLAP_IO library.'
 
   call test01 ( )
-  call test02 ( )
+  call test02 ( trim ( a5by5_file ) )
   call test03 ( )
-  call test04 ( )
+  call test04 ( trim ( a5by5_sym_file ) )
 !
 !  Terminate.
 !
@@ -71,6 +86,7 @@ subroutine test01 ( )
 !
 !    John Burkardt
 !
+  use dlap_io
   implicit none
 
   integer ( kind = 4 ), parameter :: n = 5
@@ -127,7 +143,7 @@ subroutine test01 ( )
 
   return
 end
-subroutine test02 ( )
+subroutine test02 ( input_file_name )
 
 !*****************************************************************************80
 !
@@ -145,6 +161,7 @@ subroutine test02 ( )
 !
 !    John Burkardt
 !
+  use dlap_io
   implicit none
 
   integer ( kind = 4 ), parameter :: n_max = 5
@@ -152,7 +169,7 @@ subroutine test02 ( )
 
   real ( kind = 8 ), dimension ( nelt_max ) :: a
   integer ( kind = 4 ), dimension ( nelt_max ) :: ia
-  character ( len = 80 ) :: input_file_name = 'a5by5.dlap'
+  character ( len = * ), intent ( in ) :: input_file_name
   integer ( kind = 4 ) input_file_unit
   integer ( kind = 4 ) ios
   integer ( kind = 4 ) irhs
@@ -224,6 +241,7 @@ subroutine test03 ( )
 !
 !    John Burkardt
 !
+  use dlap_io
   implicit none
 
   integer ( kind = 4 ), parameter :: n = 5
@@ -281,7 +299,7 @@ subroutine test03 ( )
 
   return
 end
-subroutine test04 ( )
+subroutine test04 ( input_file_name )
 
 !*****************************************************************************80
 !
@@ -303,6 +321,7 @@ subroutine test04 ( )
 !
 !    John Burkardt
 !
+  use dlap_io
   implicit none
 
   integer ( kind = 4 ), parameter :: n_max = 5
@@ -310,7 +329,7 @@ subroutine test04 ( )
 
   real ( kind = 8 ), dimension ( nelt_max ) :: a
   integer ( kind = 4 ), dimension ( nelt_max ) :: ia
-  character ( len = 80 ) :: input_file_name = 'a5by5_sym.dlap'
+  character ( len = * ), intent ( in ) :: input_file_name
   integer ( kind = 4 ) input_file_unit
   integer ( kind = 4 ) ios
   integer ( kind = 4 ) irhs

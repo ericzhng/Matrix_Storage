@@ -1,3 +1,9 @@
+module dlap_io
+
+  implicit none
+
+contains
+
 subroutine dlap_file_print ( n, nelt, isym, irhs, isoln, ia, ja, a, rhs, &
   soln, title )
 
@@ -1164,7 +1170,7 @@ subroutine r8sp_print_some ( m, n, nz_num, isym, row, col, a, ilo, jlo, &
 
       end do
 
-      if ( any ( aij(1:inc) /= 0.0D+00 ) ) then
+      if ( any ( abs ( aij(1:inc) ) > tiny ( 0.0D+00 ) ) ) then
         write ( *, '(i5,1x,5g14.6)' ) i, aij(1:inc)
       end if
 
@@ -1383,3 +1389,5 @@ subroutine timestamp ( )
 
   return
 end
+
+end module dlap_io
