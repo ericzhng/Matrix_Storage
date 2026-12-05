@@ -4,13 +4,13 @@
 
 # include "mm_io.h"
 
-int main ( void );
-void test01 ( char *input_filename );
-void test02 ( char *input_filename );
+int main ( int argc, char *argv[] );
+void test01 ( const char *input_filename );
+void test02 ( const char *input_filename );
 
 /******************************************************************************/
 
-int main ( void )
+int main ( int argc, char *argv[] )
 
 /******************************************************************************/
 /*
@@ -31,15 +31,22 @@ int main ( void )
     John Burkardt
 */
 {
+  const char *data_dir = ( argc > 1 ) ? argv[1] : "data";
+  char crg_file[512];
+  char arg_file[512];
+
+  snprintf ( crg_file, sizeof ( crg_file ), "%s/matrix_05_05_crg.txt", data_dir );
+  snprintf ( arg_file, sizeof ( arg_file ), "%s/matrix_05_05_arg.txt", data_dir );
+
   timestamp ( );
   printf ( "\n" );
   printf ( "MM_IO_PRB\n" );
   printf ( "  C version\n" );
   printf ( "  Test the MM_IO library.\n" );
 
-  test01 ( "matrix_05_05_crg.txt" );
-  test02 ( "matrix_05_05_crg.txt" );
-  test02 ( "matrix_05_05_arg.txt" );
+  test01 ( crg_file );
+  test02 ( crg_file );
+  test02 ( arg_file );
 /*
   Terminate.
 */
@@ -53,7 +60,7 @@ int main ( void )
 }
 /******************************************************************************/
 
-void test01 ( char *input_filename )
+void test01 ( const char *input_filename )
 
 /******************************************************************************/
 /*
@@ -94,7 +101,7 @@ void test01 ( char *input_filename )
 }
 /******************************************************************************/
 
-void test02 ( char *input_filename )
+void test02 ( const char *input_filename )
 
 /******************************************************************************/
 /*

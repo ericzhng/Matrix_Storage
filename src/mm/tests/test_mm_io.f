@@ -22,14 +22,26 @@ c    John Burkardt
 c
       implicit none
 
+      character*255 data_dir
+      character*255 crg_file
+      integer argc
+
+      argc = command_argument_count ( )
+      if ( argc .ge. 1 ) then
+        call get_command_argument ( 1, data_dir )
+      else
+        data_dir = 'data'
+      end if
+      crg_file = trim ( data_dir ) // '/matrix_05_05_crg.txt'
+
       call timestamp ( )
       write ( *, '(a)' ) ' '
       write ( *, '(a)' ) 'MM_IO_PRB:'
       write ( *, '(a)' ) '  FORTRAN77 version'
       write ( *, '(a)' ) '  Test the MM_IO library.'
 
-      call test01 ( 'matrix_05_05_crg.txt' )
-      call test02 ( 'matrix_05_05_crg.txt' )
+      call test01 ( trim ( crg_file ) )
+      call test02 ( trim ( crg_file ) )
       call test03 ( )
       call test04 ( )
 c

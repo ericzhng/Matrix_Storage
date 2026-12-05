@@ -332,6 +332,9 @@ int mm_read_mtx_crd_data(FILE *f, int M, int N, int nz, int I[], int J[],
 {
   int i;
 
+  ( void ) M;
+  ( void ) N;
+
     if (mm_is_complex(matcode))
     {
         for (i=0; i<nz; i++)
@@ -598,7 +601,6 @@ char *mm_typecode_to_str ( MM_typecode matcode )
     char buffer[MM_MAX_LINE_LENGTH];
     char *types[4];
 	char *mm_strdup(const char *);
-    int error =0;
 
 /* 
   check for MTX type 
@@ -606,7 +608,7 @@ char *mm_typecode_to_str ( MM_typecode matcode )
     if (mm_is_matrix(matcode)) 
         types[0] = MM_MTX_STR;
     else
-        error=1;
+        types[0] = NULL;
 
 /* 
   check for CRD or ARR matrix 
@@ -829,13 +831,12 @@ void timestamp ( )
 
   static char time_buffer[TIME_SIZE];
   const struct tm *tm;
-  size_t len;
   time_t now;
 
   now = time ( NULL );
   tm = localtime ( &now );
 
-  len = strftime ( time_buffer, TIME_SIZE, "%d %B %Y %I:%M:%S %p", tm );
+  strftime ( time_buffer, TIME_SIZE, "%d %B %Y %I:%M:%S %p", tm );
 
   printf ( "%s\n", time_buffer );
 

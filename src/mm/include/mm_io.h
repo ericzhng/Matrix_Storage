@@ -9,6 +9,12 @@
 # ifndef MM_IO_H
 # define MM_IO_H
 
+# include <stdio.h>
+
+# ifdef __cplusplus
+extern "C" {
+# endif
+
 # define MM_MAX_LINE_LENGTH 1025
 # define MatrixMarketBanner "%%MatrixMarket"
 # define MM_MAX_TOKEN_LENGTH 64
@@ -122,5 +128,9 @@ void timestamp ( void );
 # define MM_HERM_STR		"hermitian"
 # define MM_SKEW_STR		"skew-symmetric"
 # define MM_PATTERN_STR  "pattern"
+
+# ifdef __cplusplus
+}
+# endif
 
 # endif
