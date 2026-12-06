@@ -383,7 +383,7 @@ Repository coverage and conversion paths compiled 2026-12-04.
 | Format | Index base | Languages | Location |
 |---|---|---|---|
 | ST | 0 | C, C++, F90, MATLAB | `src/io-st` |
-| DSP | 1 | F90 (converters only), HTML note | `src/io-dsp`, `src/trans-st_and_dsp` |
+| DSP | 1 | F90 (converters only), HTML note | `src/io-dsp`, `src/st_and_dsp` |
 | Matrix Market | 1 | C, F77, MATLAB | `src/io-mm`, `src/io-mm-official` |
 | Harwell-Boeing | 1 | C, C++, F90, F77 reader | `src/io-hb`, `src/io-hb-new` |
 | Harwell-Boeing elemental | 1 | Header and structure I/O, marginal support; sample `rse_5.txt` | `src/io-hb` |
@@ -396,9 +396,9 @@ Repository coverage and conversion paths compiled 2026-12-04.
 |---|---|---|
 | Dense (GE), column-major | `a[m*n]` | `example/test-wathen`, `matlab/src` |
 | General band (GB) | `a[(2*ml+mu+1)*n]` | `example/test-wathen` |
-| Coordinate (ST) | `row`, `col`, `a` | `src/io-st`, `src/trans-*`, `example/test-wathen` |
-| Compressed column (CC) | `icc[ncc]`, `ccc[n+1]`, `acc[ncc]` | `src/io-cc`, `src/trans-cc_and_st` |
-| MATLAB sparse matrix (MSM) | MATLAB `sparse` object | `src/trans-st_to_msm` |
+| Coordinate (ST) | `row`, `col`, `a` | `src/io-st`, `src/cc_and_st`, `src/hb_and_st`, `src/st_and_dsp`, `src/st_to_mm`, `src/st_to_msm`, `example/test-wathen` |
+| Compressed column (CC) | `icc[ncc]`, `ccc[n+1]`, `acc[ncc]` | `src/io-cc`, `src/cc_and_st` |
+| MATLAB sparse matrix (MSM) | MATLAB `sparse` object | `src/st_to_msm` |
 
 All other formats in Parts I and II have no code in this repository.
 
@@ -430,14 +430,14 @@ graph LR
 
 | From | To | Program (under `src/`) | Language | Notes |
 |---|---|---|---|---|
-| DSP | ST | `trans-st_and_dsp/src/dsp_to_st.f90` | F90 | Subtracts 1 from indices |
-| ST | DSP | `trans-st_and_dsp/src/st_to_dsp.f90` | F90 | Adds 1 to indices |
-| HB | ST | `trans-hb_and_st/src/hb_to_st.f90` | F90 | Expands symmetric storage; pattern values become 1.0; stops on skew-symmetric |
-| ST | HB | `trans-hb_and_st/src/st_to_hb.f90` | F90 | Always writes RUA; see limitations |
-| ST | CC | `trans-cc_and_st/src/st_to_cc.*` | C, C++, F90, MATLAB | Sorts into column order |
-| CC | ST | `trans-cc_and_st/src/cc_to_st.*` | C, C++, F90, MATLAB | Expands column pointers |
-| ST | MM | `trans-st_to_mm/src/st_to_mm.m` | MATLAB | Writes `coordinate real general` |
-| ST | MSM | `trans-st_to_msm/src/st_to_msm.m` | MATLAB | Rebases to 1, calls `sparse` |
+| DSP | ST | `st_and_dsp/f90/dsp_to_st.f90` | F90 | Subtracts 1 from indices |
+| ST | DSP | `st_and_dsp/f90/st_to_dsp.f90` | F90 | Adds 1 to indices |
+| HB | ST | `hb_and_st/f90/hb_to_st.f90` | F90 | Expands symmetric storage; pattern values become 1.0; stops on skew-symmetric |
+| ST | HB | `hb_and_st/f90/st_to_hb.f90` | F90 | Always writes RUA; see limitations |
+| ST | CC | `cc_and_st/{c,cpp,f90,matlab/src}/st_to_cc.*` | C, C++, F90, MATLAB | Sorts into column order |
+| CC | ST | `cc_and_st/{c,cpp,f90,matlab/src}/cc_to_st.*` | C, C++, F90, MATLAB | Expands column pointers |
+| ST | MM | `st_to_mm/matlab/src/st_to_mm.m` | MATLAB | Writes `coordinate real general` |
+| ST | MSM | `st_to_msm/matlab/src/st_to_msm.m` | MATLAB | Rebases to 1, calls `sparse` |
 
 **Limitations of `st_to_hb.f90`** (from reading the code; not run):
 
