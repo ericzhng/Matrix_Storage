@@ -1,4 +1,4 @@
-# Project Instructions (`GEMINI.md`)
+# Project Instructions
 
 ---
 
@@ -6,8 +6,8 @@
 
 ### 1. Project Overview & Tech Stack
 
-- **Project Name:** matrix_storage
-- **Core Purpose:** serves as a hub for different matrix storage formats
+- **Project Name:** undefined
+- **Core Purpose:** undefined
 - **Languages & Standards:**
   - Python: 3.11+
   - C++: C++20
@@ -64,9 +64,10 @@ Always use these exact commands and flags rather than guessing defaults:
 - **Error Handling:** Never silently swallow exceptions or return magic error codes without logging/raising. Validate input shapes, finite values (`NaN`/`Inf`), and boundary conditions at public API boundaries.
 - **Determinism:** Pin random seeds in tests and benchmarks; avoid wall-clock dependencies or live network calls in unit tests.
 
-### 5. Hierarchical Context (Optional Subdirectory Overrides)
+### 5. Modular & Local Context
 
-When working inside subdirectories that contain their own `GEMINI.md` (e.g., `cpp/GEMINI.md`, `python/GEMINI.md`, `cuda/GEMINI.md`), follow those narrower rules in addition to this root file.
+- Follow any subdirectory instruction files (`GEMINI.md`, `CLAUDE.md`, or `AGENTS.md`, e.g., in `cpp/`, `python/`, `cuda/`) and path-scoped rules (such as `.claude/rules/`) when working in those areas.
+- Keep machine-specific or personal overrides (such as local environment paths) in untracked local override files (e.g., `CLAUDE.local.md`) rather than modifying this shared file.
 
 ---
 
@@ -87,7 +88,7 @@ When initializing a repository or introducing new tools/outputs, ensure `.gitign
 - **Python Tooling & Test Runs (`ruff`, `mypy`, `pytest`):** `.ruff_cache/`, `.mypy_cache/`, `.dmypy.json`, `dmypy.json`, `.pytest_cache/`, `pytestdebug.log`, `.coverage`, `.coverage.*`, `htmlcov/`, `coverage.xml`, `junit.xml`, `.hypothesis/`, `.tox/`, `.nox/`
 - **C++ / CMake:** `build/`, `out/`, `CMakeFiles/`, `CMakeCache.txt`, `cmake_install.cmake`, `compile_commands.json`, `*.o`, `*.obj`, `*.a`, `*.lib`, `*.so`, `*.dylib`, `*.dll`, `*.exe`, `*.pdb`, `*.ilk`, `*.exp`
 - **CUDA:** `*.cubin`, `*.ptx`, `*.fatbin`, `*.nvcc*`
-- **IDEs & OS:** `.vscode/`, `.idea/`, `*.swp`, `*.swo`, `.DS_Store`, `Thumbs.db`, `.github/`
+- **IDEs, Agents & OS:** `.vscode/`, `.idea/`, `CLAUDE.local.md`, `.claude/settings.local.json`, `*.swp`, `*.swo`, `.DS_Store`, `Thumbs.db`
 - **Simulation, ML & Secrets:** `results/`, `*.log`, `.env`, `.env.*`, `*.vtk`, `*.vtu`, `*.h5`, `*.hdf5`, `*.pt`, `*.pth`, `*.ckpt`
 
 ### 7. File Headers & Documentation (Python & C++)
