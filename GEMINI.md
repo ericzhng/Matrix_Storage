@@ -87,7 +87,7 @@ When initializing a repository or introducing new tools/outputs, ensure `.gitign
 - **Python Tooling & Test Runs (`ruff`, `mypy`, `pytest`):** `.ruff_cache/`, `.mypy_cache/`, `.dmypy.json`, `dmypy.json`, `.pytest_cache/`, `pytestdebug.log`, `.coverage`, `.coverage.*`, `htmlcov/`, `coverage.xml`, `junit.xml`, `.hypothesis/`, `.tox/`, `.nox/`
 - **C++ / CMake:** `build/`, `out/`, `CMakeFiles/`, `CMakeCache.txt`, `cmake_install.cmake`, `compile_commands.json`, `*.o`, `*.obj`, `*.a`, `*.lib`, `*.so`, `*.dylib`, `*.dll`, `*.exe`, `*.pdb`, `*.ilk`, `*.exp`
 - **CUDA:** `*.cubin`, `*.ptx`, `*.fatbin`, `*.nvcc*`
-- **IDEs & OS:** `.vscode/`, `.idea/`, `*.swp`, `*.swo`, `.DS_Store`, `Thumbs.db`
+- **IDEs & OS:** `.vscode/`, `.idea/`, `*.swp`, `*.swo`, `.DS_Store`, `Thumbs.db`, `.github/`
 - **Simulation, ML & Secrets:** `results/`, `*.log`, `.env`, `.env.*`, `*.vtk`, `*.vtu`, `*.h5`, `*.hdf5`, `*.pt`, `*.pth`, `*.ckpt`
 
 ### 7. File Headers & Documentation (Python & C++)
