@@ -21,7 +21,9 @@ function st_to_msm_test01 ( )
   fprintf ( 1, '  Use ST_TO_MSM to read an ST file,\n' );
   fprintf ( 1, '  and create a MATLAB Sparse Matrix.\n' );
 
-  input_file = 'st_to_msm_test01.st';
+  test_dir = fileparts ( mfilename ( 'fullpath' ) );
+  data_dir = fullfile ( test_dir, '..', '..', 'data' );
+  input_file = fullfile ( data_dir, 'st_to_msm_test01.st' );
 
   b = st_to_msm ( input_file );
 
