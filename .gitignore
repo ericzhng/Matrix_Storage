@@ -136,6 +136,10 @@ dmypy.json
 .pytype/
 .ruff_cache/
 
+.vs/
+.vscode/
+.github/
+
 # Virtual environments
 .env
 .venv
