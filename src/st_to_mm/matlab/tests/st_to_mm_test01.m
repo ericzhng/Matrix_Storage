@@ -21,7 +21,9 @@ function st_to_mm_test01 ( )
   fprintf ( 1, '  Use ST_TO_MM to read an ST file,\n' );
   fprintf ( 1, '  and write an equivalent MM file.\n' );
 
-  input_file = 'st_to_mm_test01.st';
+  test_dir = fileparts ( mfilename ( 'fullpath' ) );
+  data_dir = fullfile ( test_dir, '..', '..', 'data' );
+  input_file = fullfile ( data_dir, 'st_to_mm_test01.st' );
   output_file = 'st_to_mm_test01.mm';
 
   st_to_mm ( input_file, output_file );
